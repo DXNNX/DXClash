@@ -37,11 +37,9 @@ yourself first.
 
 ### 3. Set the emulator to 1920x1080
 
-**This is not optional.** Every tap, swipe and crop box in the bot is a
-fixed coordinate on a 1920x1080 landscape screen — the deployment bar at
-`y=955`, the village centre at `(960, 540)`, the loot amounts read from
-boxes near the top left. At any other resolution the bot taps empty space
-and the OCR reads nothing.
+**This is not optional.** The bot taps fixed positions on a 1920x1080
+landscape screen and reads the loot numbers from fixed spots on it. At any
+other resolution it taps empty space and reads nothing.
 
 ### 4. Enable ADB debugging
 
@@ -62,13 +60,13 @@ lists what to check; the bot log at
 
 ### 6. Build the army in-game
 
-The deployment bar holds nine cards, and the bot addresses them by
-position, not by what they contain. The slots the attack script expects are
-declared in `assets/attacks/default.json` — troop cards first, then the
-siege machine, then heroes, then spells — and your army has to match that
-order left to right. Set **Troop Types**, **Use Siege Machine** and **Hero
-Count** in the Attack Settings tab to the army you actually built, so the
-bot knows where each card sits.
+The bot picks cards by their position in the deployment bar, not by what
+they hold, so your army has to sit in the order it expects: troops first,
+then the siege machine, then heroes, then spells, left to right.
+
+Then set **Troop Types**, **Use Siege Machine** and **Hero Count** in the
+Attack Settings tab to match the army you actually built. Get these wrong
+and the bot drops the wrong card.
 
 ### 7. Set your loot thresholds
 
