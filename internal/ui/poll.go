@@ -86,6 +86,11 @@ func (w *window) showBase(data status.Data) {
 	w.showVerdict(data.Bool(text.KeySkipped))
 	w.showBaseRow(true)
 	w.attacksLabel.SetText(fmtAttacks(data.Int(text.KeyAttacks)))
+	w.showSession(sessionTotals{
+		gold:   data.Int(text.KeySessionGold),
+		elixir: data.Int(text.KeySessionElixir),
+		dark:   data.Int(text.KeySessionDark),
+	})
 	if w.wallEnabled.Checked {
 		w.wallLabel.SetText(fmtWallUpgrades(status.WallCounter()))
 	}

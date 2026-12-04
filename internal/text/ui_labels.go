@@ -80,3 +80,5 @@ const (
 	AssetIconAttacking  = "icons/attacking.svg"
 	AssetIconSkipped    = "icons/skipped.svg"
 )
+
+const UISessionTotal = "Session total:"

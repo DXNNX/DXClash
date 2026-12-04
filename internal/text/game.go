@@ -52,3 +52,5 @@ const (
 
 	LeadingDigitsRegex = `^(\d{1,2})`
 )
+
+const LogGainedTemplateFail = "[LOOT] Template reader unavailable for gained %s: %v"

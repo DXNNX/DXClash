@@ -95,4 +95,5 @@ func (w *window) resetCounters() {
 	w.baseCounter, w.lastBaseID = 0, ""
 	w.basesLabel.SetText(fmtBases(0))
 	w.attacksLabel.SetText(fmtAttacks(0))
+	w.showSession(sessionTotals{})
 }

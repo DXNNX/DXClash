@@ -57,10 +57,13 @@ type window struct {
 	baseRow                           *fyne.Container
 	goldLabel, elixirLabel, darkLabel *widget.Label
 	attackIcon, skipIcon              *canvas.Image
-	basesLabel                        *widget.Label
-	statusLabel                       *widget.Label
-	attacksLabel                      *widget.Label
-	wallLabel                         *widget.Label
+
+	sessionRow                              *fyne.Container
+	sessionGold, sessionElixir, sessionDark *widget.Label
+	basesLabel                              *widget.Label
+	statusLabel                             *widget.Label
+	attacksLabel                            *widget.Label
+	wallLabel                               *widget.Label
 
 	minGold, minElixir, minDark *widget.Entry
 	maxGold, maxElixir, maxDark *widget.Entry

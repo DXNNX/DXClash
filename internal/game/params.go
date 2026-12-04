@@ -16,6 +16,8 @@ const (
 
 	maxDigits = 12
 
+	gainedThreshold uint8 = 150
+
 	returnHomeThreshold uint8 = 200
 	returnHomeMinGreen        = 0.18
 
@@ -39,3 +41,9 @@ var (
 )
 
 var PercentageCropBox = vision.Rect(1768, 787, 1895, 837)
+
+var (
+	GainedGoldBox   = vision.Rect(780, 470, 1010, 525)
+	GainedElixirBox = vision.Rect(780, 550, 1010, 605)
+	GainedDarkBox   = vision.Rect(780, 625, 1010, 675)
+)

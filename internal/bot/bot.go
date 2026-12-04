@@ -44,8 +44,9 @@ func Run(ctx context.Context, cfg Config) error {
 	}
 
 	attacks := 0
+	var session game.Loot
 	for {
-		stop, err := iteration(ctx, cfg, &attacks)
+		stop, err := iteration(ctx, cfg, &attacks, &session)
 		if stop {
 			return nil
 		}
@@ -74,7 +75,7 @@ func checkStoragesOnStart(ctx context.Context, cfg Config) (stop bool) {
 	return stop
 }
 
-func iteration(ctx context.Context, cfg Config, attacks *int) (stop bool, err error) {
+func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot) (stop bool, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			if _, ok := r.(runctl.Stopped); ok {
@@ -103,7 +104,9 @@ func iteration(ctx context.Context, cfg Config, attacks *int) (stop bool, err er
 	if closed {
 		return true, nil
 	}
-	status.SaveAttack(gold, elixir, darkElixir, skipped, *attacks, "")
+	*session = session.Add(collectGained())
+	status.SaveAttackWithSession(gold, elixir, darkElixir, skipped, *attacks, "",
+		session.Gold, session.Elixir, session.DarkElixir)
 	log.Printf(text.LogBotAttackSaved, *attacks, attackOutcome(skipped))
 
 	returnHome(ctx)
@@ -155,6 +158,20 @@ func waitForAttack(ctx context.Context) (skipped, closed bool) {
 		}
 		runctl.Sleep(ctx, attackPollInterval)
 	}
+}
+
+func collectGained() game.Loot {
+	got, err := game.ReadGained()
+	if err != nil {
+		log.Printf(text.LogBotGainedFail, err)
+		return game.Loot{}
+	}
+	if got.Empty() {
+		log.Print(text.LogBotGainedNone)
+		return got
+	}
+	log.Printf(text.LogBotGained, got.Gold, got.Elixir, got.DarkElixir)
+	return got
 }
 
 func attackOutcome(skipped bool) string {

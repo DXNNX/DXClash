@@ -22,6 +22,9 @@ const (
 	KeyCurrentUpgrade    = "current_upgrade"
 	KeyTotalWallUpgrades = "total_wall_upgrades"
 	KeyWallThisSession   = "wall_upgrades_this_session"
+	KeySessionGold       = "session_gold"
+	KeySessionElixir     = "session_elixir"
+	KeySessionDark       = "session_dark_elixir"
 )
 
 const BaseIDFormat = "%.6f"

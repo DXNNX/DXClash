@@ -116,3 +116,9 @@ const (
 	LogAttackFollowing      = "Dropping %q where the last hero landed, at (%d, %d)"
 	LogAttackNoHeroToFollow = "No hero was deployed, so %q falls back to its recorded point (%d, %d)"
 )
+
+const (
+	LogBotGained     = "Loot collected this attack: %d gold, %d elixir, %d dark elixir"
+	LogBotGainedNone = "No loot read from the end screen"
+	LogBotGainedFail = "Could not read the end screen loot: %v"
+)

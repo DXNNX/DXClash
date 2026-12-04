@@ -38,15 +38,31 @@ func WriteStatus(name string, extra Data) error {
 }
 
 func SaveAttack(gold, elixir, darkElixir int, skipped bool, attacks int, baseID string) {
+	saveAttack(Data{}, gold, elixir, darkElixir, skipped, attacks, baseID)
+}
+
+func SaveAttackWithSession(gold, elixir, darkElixir int, skipped bool, attacks int, baseID string,
+	sessionGold, sessionElixir, sessionDark int) {
+	saveAttack(Data{
+		text.KeySessionGold:   sessionGold,
+		text.KeySessionElixir: sessionElixir,
+		text.KeySessionDark:   sessionDark,
+	}, gold, elixir, darkElixir, skipped, attacks, baseID)
+}
+
+func saveAttack(extra Data, gold, elixir, darkElixir int, skipped bool, attacks int, baseID string) {
 	var id any
 	if baseID != "" {
 		id = baseID
 	}
-	err := Write(Data{
+	data := Data{
 		text.KeyGold: gold, text.KeyElixir: elixir, text.KeyDarkElixir: darkElixir,
 		text.KeySkipped: skipped, text.KeyAttacks: attacks, text.KeyBaseID: id,
-	})
-	if err != nil {
+	}
+	for k, v := range extra {
+		data[k] = v
+	}
+	if err := Write(data); err != nil {
 		log.Printf(text.LogStatusSaveFail, err)
 	}
 }

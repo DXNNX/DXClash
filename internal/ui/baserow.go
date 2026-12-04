@@ -69,6 +69,35 @@ func (w *window) buildBaseRow() fyne.CanvasObject {
 	return w.baseRow
 }
 
+func (w *window) buildSessionRow() fyne.CanvasObject {
+	w.sessionGold = monoLabel()
+	w.sessionElixir = monoLabel()
+	w.sessionDark = monoLabel()
+	w.sessionRow = container.NewCenter(container.NewHBox(
+		bold(text.UISessionTotal),
+		amountCell(text.AssetIconGold, w.sessionGold),
+		amountCell(text.AssetIconElixir, w.sessionElixir),
+		amountCell(text.AssetIconDarkElixir, w.sessionDark),
+	))
+	w.sessionRow.Hide()
+	return w.sessionRow
+}
+
+func (w *window) showSession(l sessionTotals) {
+	if l.empty() {
+		w.sessionRow.Hide()
+		return
+	}
+	w.sessionGold.SetText(amount(l.gold))
+	w.sessionElixir.SetText(amount(l.elixir))
+	w.sessionDark.SetText(amount(l.dark))
+	w.sessionRow.Show()
+}
+
+type sessionTotals struct{ gold, elixir, dark int }
+
+func (s sessionTotals) empty() bool { return s.gold == 0 && s.elixir == 0 && s.dark == 0 }
+
 func monoLabel() *widget.Label {
 	return widget.NewLabelWithStyle("", fyne.TextAlignLeading, fyne.TextStyle{Monospace: true})
 }
