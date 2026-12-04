@@ -35,7 +35,7 @@ func readLootFrom(img image.Image) (gold, elixir, darkElixir int) {
 }
 
 func TestLootIsReadFromTheAttackScreen(t *testing.T) {
-	img := loadPNG(t, "../../screen4.png")
+	img := loadPNG(t, "../../fixtures/scouting.png")
 	gold, elixir, dark := readLootFrom(img)
 	if gold != 852098 || elixir != 412985 || dark != 5067 {
 		t.Errorf("read %d/%d/%d, want 852098/412985/5067", gold, elixir, dark)

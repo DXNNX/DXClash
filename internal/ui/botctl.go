@@ -26,6 +26,9 @@ func (w *window) startBot() {
 		dialog.ShowInformation(text.DlgTitleCooldown, text.DlgCooldown, w.win)
 		return
 	}
+	if w.warnIfMaxNotSet() {
+		return
+	}
 	w.lastConnect = time.Now()
 	emuType := emulatorIDs[w.emu.Selected]
 	cfg := w.botConfig()

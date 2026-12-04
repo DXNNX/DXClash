@@ -11,7 +11,7 @@ import (
 )
 
 func TestStoragesStillReadTheVillageScreen(t *testing.T) {
-	img := loadPNG(t, "../../screen3.png")
+	img := loadPNG(t, "../../fixtures/village.png")
 	r, err := ocr.Digits(text.SetStorageDigits)
 	if err != nil {
 		t.Fatal(err)

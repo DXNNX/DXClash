@@ -58,3 +58,18 @@ const (
 	LogScreenCaptured   = "[SCREEN] Successfully captured using method %d"
 	LogScreenGiveUp     = "[SCREEN] %s"
 )
+
+const (
+	DlgTitleMaxNotSet = "Storage Maximum Not Set"
+	DlgMaxNotSet      = "%s checked but left at 0.\n\n" +
+		"A storage set to 0 is ignored, so that limit does nothing. If every " +
+		"storage is left at 0, the bot never stops and wall upgrades never run.\n\n" +
+		"Enter your storage capacity, or uncheck it to ignore that storage."
+	MaxNotSetSeparator = ", "
+)
+
+const (
+	LabelMaxGold   = "Max Gold"
+	LabelMaxElixir = "Max Elixir"
+	LabelMaxDark   = "Max Dark Elixir"
+)
