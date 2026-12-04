@@ -258,8 +258,8 @@ Supercell. The name is used here only to say what the software works with.
 Supercell's terms of service prohibit third-party automation, and accounts
 that use it can be banned.
 
-No account running DXClash has been banned so far, across long-running
-testing. That is a track record, not a guarantee: bans are often issued in
+No account running DXClash has been banned so far, across more than
+10,000 attacks. That is a track record, not a guarantee: bans are often issued in
 batches and can land well after the activity that caused them. The risk is
 yours.
 
