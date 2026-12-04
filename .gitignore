@@ -19,6 +19,10 @@
 *.prof
 coverage.*
 
+# Tooling caches
+.impeccable/
+.claude/
+
 # Editors / OS
 .vscode/
 .idea/
