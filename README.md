@@ -248,3 +248,16 @@ amounts correctly while Tesseract missed 35 of them.
 The end of an attack is detected by looking for the green Return Home
 button every 10 seconds: its colour is checked first, then the word is
 confirmed with OCR.
+
+## Trademarks and terms
+
+Clash of Clans is a trademark of Supercell Oy. DXClash is an independent,
+unofficial project and is not affiliated with, endorsed by or sponsored by
+Supercell. The name is used here only to say what the software works with.
+
+Supercell's terms of service prohibit third-party automation, and accounts
+that use it can be banned. That risk is yours.
+
+The source is published so you can read what the software does before you
+run it. It is not open source: see [LICENSE](LICENSE), which reserves all
+rights.

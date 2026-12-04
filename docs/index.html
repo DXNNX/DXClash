@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXClash — Clash of Clans Bot for MuMu Player and BlueStacks</title>
+<meta name="description" content="Free Clash of Clans farming bot for MuMu Player and BlueStacks. Written in Go, drives the emulator over ADB and reads loot on screen with OCR. Windows download, no install required.">
+<link rel="canonical" href="https://dxnnx.github.io/DXClash/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#181a1b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DXClash">
+<meta property="og:title" content="DXClash — Clash of Clans Bot for MuMu Player and BlueStacks">
+<meta property="og:description" content="Free Clash of Clans farming bot. Drives MuMu Player or BlueStacks over ADB and reads loot on screen with OCR.">
+<meta property="og:url" content="https://dxnnx.github.io/DXClash/">
+<meta property="og:image" content="https://dxnnx.github.io/DXClash/img/main-tab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DXClash — Clash of Clans Bot, Source Available">
+<meta name="twitter:description" content="Free Clash of Clans farming bot for MuMu Player and BlueStacks.">
+<meta name="twitter:image" content="https://dxnnx.github.io/DXClash/img/main-tab.png">
+
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DXClash",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Clash of Clans farming bot for MuMu Player and BlueStacks. Drives the emulator over ADB and reads the screen with OCR. Source published on GitHub.",
+  "url": "https://dxnnx.github.io/DXClash/",
+  "downloadUrl": "https://github.com/DXNNX/DXClash/releases/latest",
+  "softwareVersion": "1.0.0",
+  "license": "https://github.com/DXNNX/DXClash/blob/main/LICENSE",
+  "image": "https://dxnnx.github.io/DXClash/img/main-tab.png",
+  "author": { "@type": "Organization", "name": "DXNNX" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is DXClash free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free to download and use. The source code is published on GitHub so you can read what it does before running it, though it is not open source: the licence reserves all rights." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which emulators does it support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "MuMu Player and BlueStacks, set to 1920x1080 with ADB debugging enabled." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need Tesseract or ADB installed?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The download bundles adb and a trimmed Tesseract build, so there is nothing else to install." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can using a bot get my Clash of Clans account banned?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Supercell's terms of service prohibit third-party automation, and accounts that use it can be banned. DXClash is not affiliated with or endorsed by Supercell." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #181a1b;
+    --panel: #1f2224;
+    --line: #2e3236;
+    --ink: #f5f7fa;
+    --dim: #a8b0b8;
+    --accent: #2b6fe2;
+    --green: #16a34a;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7fb0ff; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0;
+    background: rgba(24,26,27,.92);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+  }
+  .nav { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+  .brand img { width: 26px; height: 26px; }
+  .nav .spacer { margin-left: auto; }
+  .nav a { color: var(--dim); text-decoration: none; font-size: 15px; }
+  .nav a:hover { color: var(--ink); }
+
+  .hero { padding: 72px 0 56px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -.02em; }
+  h1 .sub { display: block; color: var(--dim); font-size: clamp(17px, 2.4vw, 21px); font-weight: 400; margin-top: 12px; letter-spacing: 0; }
+  .lede { color: var(--dim); font-size: 18px; max-width: 70ch; margin: 0 0 28px; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent;
+  }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-main:hover { background: #3d7cf0; }
+  .btn-ghost { border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: #4a5055; }
+  .meta { color: var(--dim); font-size: 14px; margin-top: 14px; }
+  .meta code { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .section-lede { color: var(--dim); margin: 0 0 28px; max-width: 70ch; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .card p { color: var(--dim); margin: 0; font-size: 15px; }
+
+  .shots { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  figcaption { color: var(--dim); font-size: 14px; margin-top: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td, th { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; width: 190px; }
+  td code { font-family: var(--mono); font-size: 13px; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 20px 44px; color: var(--dim); }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -1px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--line);
+    color: var(--ink); font-size: 14px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  ol.steps strong { color: var(--ink); font-weight: 600; }
+
+  .faq { display: grid; gap: 16px; }
+  .faq .card p { margin-top: 6px; }
+
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #b45309; border-radius: 8px; padding: 18px 20px; }
+  .note p { margin: 0; color: var(--dim); font-size: 15px; }
+  .note strong { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 14px; }
+  footer p { margin: 0 0 8px; }
+  .pill { display: inline-block; font-size: 12px; font-family: var(--mono); color: var(--green); border: 1px solid #1d4a2f; background: #10261a; border-radius: 999px; padding: 3px 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <span class="brand"><img src="img/icon.svg" alt="" width="26" height="26">DXClash</span>
+    <span class="spacer"></span>
+    <a href="#features">Features</a>
+    <a href="#setup">Setup</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/DXNNX/DXClash">GitHub</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="pill">v1.0.0 &middot; free &middot; source published</span>
+    <h1>Clash of Clans bot for MuMu Player and BlueStacks
+      <span class="sub">Finds bases that meet your loot minimums, runs your attack, and stops when your storages are full.</span>
+    </h1>
+    <p class="lede">
+      DXClash drives the emulator over ADB and reads the screen the way you do — loot
+      amounts, destruction percentage, the Return Home button. It is written in Go,
+      the source is published, and the download runs without installing anything else.
+    </p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://github.com/DXNNX/DXClash/releases/latest">Download for Windows</a>
+      <a class="btn btn-ghost" href="https://github.com/DXNNX/DXClash">Read the source</a>
+    </div>
+    <p class="meta">26&nbsp;MB &middot; Windows 10/11 64-bit &middot; bundles <code>adb</code> and Tesseract &middot; no installer</p>
+  </div>
+
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="section-lede">Everything runs against the emulator screen. There is no game client patching and no network interception.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Searches by loot, not by luck</h3>
+        <p>Set minimum gold, elixir and dark elixir. Bases below your floor are skipped, and the search keeps going until one pays.</p>
+      </div>
+      <div class="card">
+        <h3>Runs the army you built</h3>
+        <p>Troop types, siege machine, hero count and taps per troop are all configurable. Cards are addressed by position in the deployment bar.</p>
+      </div>
+      <div class="card">
+        <h3>Leaves as soon as the attack ends</h3>
+        <p>The end screen is checked every 10 seconds once troops are down, so the bot returns home instead of waiting out a fixed timer.</p>
+      </div>
+      <div class="card">
+        <h3>Stops when you are full</h3>
+        <p>Pick which storages to watch and the maximum for each. The bot halts when a watched storage fills, and ignores the ones you leave unchecked.</p>
+      </div>
+      <div class="card">
+        <h3>Spends on walls</h3>
+        <p>Optional: once the storages are full, it buys wall upgrades at the price you set instead of sitting idle.</p>
+      </div>
+      <div class="card">
+        <h3>Tells you when it updates</h3>
+        <p>On startup it checks the published version tags and shows what changed, with a link. It fails quietly when offline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <h2>The app</h2>
+    <p class="section-lede">Three tabs. No launcher, no account, no telemetry.</p>
+    <div class="shots">
+      <figure>
+        <img src="img/main-tab.png" width="616" height="499" loading="lazy" alt="DXClash main tab showing the emulator connected and the attack counters">
+        <figcaption>Pick your emulator and start. The badge turns green when ADB connects.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/attack-settings.png" width="616" height="499" loading="lazy" alt="DXClash attack settings: loot minimums, army composition and storage maximums">
+        <figcaption>Loot minimums, army composition and the storage caps that stop the bot.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/info-tab.png" width="616" height="499" loading="lazy" alt="DXClash info tab with the version, project links and update check">
+        <figcaption>Version, links and a manual update check.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="accuracy">
+  <div class="wrap">
+    <h2>Reading the screen</h2>
+    <p class="section-lede">
+      A farming bot is only as good as its ability to read a number off a HUD, and general
+      purpose OCR is bad at it. Clash of Clans draws amounts in a stylised font over a
+      moving background, which is close to the worst case for a text engine tuned on
+      scanned documents.
+    </p>
+    <table>
+      <tr>
+        <th>Digit templates</th>
+        <td><strong>240 of 240</strong> amounts read correctly across a corpus of 80 captured screens.</td>
+      </tr>
+      <tr>
+        <th>Tesseract OCR</th>
+        <td><strong>205 of 240</strong> on the same corpus — 35 misreads.</td>
+      </tr>
+    </table>
+    <p class="section-lede" style="margin-top:24px">
+      So DXClash matches digit templates first and falls back to Tesseract only when
+      that fails. A misread loot value is not a cosmetic bug: it makes the bot attack a
+      base it should have skipped, or skip one it should have taken.
+    </p>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2>Setup</h2>
+    <p class="section-lede">About five minutes, most of it in the emulator.</p>
+    <ol class="steps">
+      <li><strong>Download and extract</strong> the zip anywhere. Keep the files together — the app looks for <code>adb</code> and Tesseract beside itself.</li>
+      <li><strong>Set the emulator to 1920x1080</strong>, landscape. This is not optional: every tap and every crop box is a fixed position on that screen.</li>
+      <li><strong>Enable ADB debugging.</strong> In BlueStacks it is Settings → Advanced, and it needs a restart afterwards.</li>
+      <li><strong>Start the emulator and Clash of Clans</strong>, then open DXClash and pick your emulator. The status badge turns green.</li>
+      <li><strong>Match the settings to your army</strong> — troop types, siege machine and hero count — and set your loot minimums.</li>
+      <li><strong>Zoom fully into your village</strong> and press Start Bot.</li>
+    </ol>
+    <p class="section-lede">
+      The full version, with the emulator ports and what each setting does, is in the
+      <a href="https://github.com/DXNNX/DXClash#setup">README</a>.
+    </p>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="wrap">
+    <h2>Requirements</h2>
+    <table>
+      <tr><th>Windows</th><td>10 or 11, 64-bit</td></tr>
+      <tr><th>Emulator</th><td>MuMu Player or BlueStacks, at 1920x1080 landscape</td></tr>
+      <tr><th>Emulator setting</th><td>ADB debugging enabled</td></tr>
+      <tr><th>Game</th><td>Clash of Clans installed in the emulator and logged in</td></tr>
+      <tr><th>Disk</th><td>about 55 MB unpacked</td></tr>
+      <tr><th>Network</th><td>only for the update check — the bot itself works offline</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div class="card">
+        <h3>Is it free?</h3>
+        <p>Yes, free to download and use. The source is published too, so you can read exactly what it does before you run it — something most bots will not let you do. It is not open source, though: the licence reserves all rights.</p>
+      </div>
+      <div class="card">
+        <h3>Do I need to install ADB or Tesseract?</h3>
+        <p>No. Both ship inside the download. Tesseract is trimmed to the files it actually needs and stripped of debug symbols.</p>
+      </div>
+      <div class="card">
+        <h3>Does it work on other emulators?</h3>
+        <p>MuMu Player and BlueStacks are the ones it connects to by name. Any emulator already reachable over ADB at 1920x1080 will be picked up, but it is untested.</p>
+      </div>
+      <div class="card">
+        <h3>Can my account get banned?</h3>
+        <p>Yes. Supercell's terms prohibit third-party automation and accounts that use it can be banned. That risk is yours to weigh.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:28px">
+      <p>
+        <strong>Not affiliated with Supercell.</strong> DXClash is an independent, unofficial
+        project. Clash of Clans is a trademark of Supercell Oy, which does not sponsor,
+        endorse or support this software. Using third-party automation breaks Supercell's
+        terms of service and can get an account banned.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright &copy; 2026 DXNNX. All rights reserved.</p>
+    <p><a href="https://github.com/DXNNX/DXClash">Source</a> &middot; <a href="https://github.com/DXNNX/DXClash/releases">Releases</a> &middot; <a href="https://github.com/DXNNX/DXClash/issues">Issues</a> &middot; Discord @DXNNXCH</p>
+  </div>
+</footer>
+
+</body>
+</html>

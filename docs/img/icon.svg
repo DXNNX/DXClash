@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DXClash application icon. Copyright (c) 2026 DXNNX. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>DXClash</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#2B6FE2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- plate -->
+  <rect x="0" y="0" width="512" height="512" rx="110" ry="110" fill="#181A1B"/>
+  <rect x="18" y="18" width="476" height="476" rx="94" ry="94"
+        fill="none" stroke="#2E3236" stroke-width="12"/>
+
+  <!-- shield -->
+  <path d="M 256 64 L 432 128 L 432 268
+           C 432 364 352 428 256 456
+           C 160 428 80 364 80 268
+           L 80 128 Z"
+        fill="url(#shield)"/>
+
+  <!-- monogram -->
+  <text x="256" y="286" fill="#F5F7FA" font-family="Arial, Helvetica, sans-serif"
+        font-weight="bold" font-size="176" text-anchor="middle">DX</text>
+
+  <!-- accent bar, the colour the status badges use -->
+  <rect x="186" y="326" width="140" height="20" rx="10" ry="10" fill="#F59E0B"/>
+</svg>
