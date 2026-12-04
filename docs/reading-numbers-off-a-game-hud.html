@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Tesseract Fails on Game HUDs, and What to Use Instead</title>
+<meta name="description" content="General purpose OCR misread 35 of 240 numbers on a Clash of Clans HUD. Template matching with normalised cross-correlation read all 240. Why document OCR breaks on game text, and how to build the alternative in about 100 lines of Go.">
+<link rel="canonical" href="https://dxnnx.github.io/DXClash/reading-numbers-off-a-game-hud.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#181a1b">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DXClash">
+<meta property="og:title" content="Why Tesseract Fails on Game HUDs, and What to Use Instead">
+<meta property="og:description" content="General purpose OCR misread 35 of 240 numbers on a game HUD. Template matching read all 240. Here is why, and how to build the alternative.">
+<meta property="og:url" content="https://dxnnx.github.io/DXClash/reading-numbers-off-a-game-hud.html">
+<meta property="og:image" content="https://dxnnx.github.io/DXClash/img/main-tab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Tesseract Fails on Game HUDs, and What to Use Instead">
+<meta name="twitter:description" content="General purpose OCR misread 35 of 240 numbers on a game HUD. Template matching read all 240.">
+<meta name="twitter:image" content="https://dxnnx.github.io/DXClash/img/main-tab.png">
+
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why Tesseract Fails on Game HUDs, and What to Use Instead",
+  "description": "General purpose OCR misread 35 of 240 numbers on a Clash of Clans HUD. Template matching with normalised cross-correlation read all 240.",
+  "url": "https://dxnnx.github.io/DXClash/reading-numbers-off-a-game-hud.html",
+  "datePublished": "2026-12-04",
+  "author": { "@type": "Organization", "name": "DXNNX" },
+  "publisher": { "@type": "Organization", "name": "DXNNX" },
+  "image": "https://dxnnx.github.io/DXClash/img/main-tab.png",
+  "keywords": "OCR, Tesseract, template matching, computer vision, game automation, Go, image processing"
+}
+</script>
+
+<style>
+  :root {
+    --bg: #181a1b;
+    --panel: #1f2224;
+    --line: #2e3236;
+    --ink: #f5f7fa;
+    --dim: #a8b0b8;
+    --accent: #2b6fe2;
+    --green: #16a34a;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7fb0ff; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 72ch; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .brand img { width: 26px; height: 26px; }
+  .nav .spacer { margin-left: auto; }
+  .nav a.link { color: var(--dim); text-decoration: none; font-size: 15px; }
+  .nav a.link:hover { color: var(--ink); }
+
+  article { padding: 56px 0 72px; }
+  h1 { font-size: clamp(30px, 4.4vw, 42px); line-height: 1.18; margin: 0 0 16px; letter-spacing: -.02em; }
+  .byline { color: var(--dim); font-size: 15px; margin: 0 0 40px; }
+  h2 { font-size: 25px; margin: 48px 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 19px; margin: 32px 0 8px; }
+  p { margin: 0 0 20px; }
+  .lede { font-size: 20px; color: var(--dim); }
+  ul, ol { color: var(--ink); padding-left: 22px; margin: 0 0 20px; }
+  li { margin-bottom: 10px; }
+
+  pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 18px; overflow-x: auto; font-family: var(--mono);
+    font-size: 13.5px; line-height: 1.55; margin: 0 0 20px;
+  }
+  code { font-family: var(--mono); font-size: .92em; }
+  p code, li code, td code { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 0 0 24px; }
+  td, th { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+
+  blockquote { margin: 0 0 24px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  blockquote p { margin: 0; color: var(--dim); font-size: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 14px; }
+  footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="img/icon.svg" alt="" width="26" height="26">DXClash</a>
+    <span class="spacer"></span>
+    <a class="link" href="./">Home</a>
+    <a class="link" href="https://github.com/DXNNX/DXClash">GitHub</a>
+  </div>
+</header>
+
+<article>
+<div class="narrow">
+
+  <h1>Why Tesseract fails on game HUDs, and what to use instead</h1>
+  <p class="byline">On a corpus of 80 screenshots, Tesseract misread 35 of 240 numbers. Template matching read all 240.</p>
+
+  <p class="lede">
+    If you are automating a game, sooner or later you have to read a number off the
+    screen. The obvious move is to reach for Tesseract. The obvious move is wrong,
+    and it is worth understanding exactly why before you spend a weekend tuning
+    page segmentation modes that were never going to help.
+  </p>
+
+  <h2>The problem, concretely</h2>
+
+  <p>
+    DXClash is a bot for Clash of Clans. Before it commits to attacking a base it has
+    to read three numbers off the scouting screen — available gold, elixir and dark
+    elixir — and compare them against thresholds the user set. If those reads are
+    wrong, the bot attacks bases it should have skipped and skips bases it should
+    have taken. The number is not decoration. It is the decision.
+  </p>
+
+  <p>
+    The numbers sit in known places. The game renders at a fixed resolution, the HUD
+    does not move, and we control the emulator, so a crop box is enough to isolate
+    each amount:
+  </p>
+
+<pre>var (
+	GoldCropBox       = vision.Rect(94, 132, 268, 171)
+	ElixirCropBox     = vision.Rect(94, 194, 268, 232)
+	DarkElixirCropBox = vision.Rect(94, 256, 214, 294)
+)</pre>
+
+  <p>
+    That part is easy. The hard part is turning those 174&times;39 pixels into digits.
+  </p>
+
+  <h2>Why document OCR struggles here</h2>
+
+  <p>
+    Tesseract is very good at the thing it was built for: dark text, on light paper,
+    in a typeface designed for reading, scanned at a sane resolution. Almost none of
+    those assumptions hold on a game HUD.
+  </p>
+
+  <ul>
+    <li>
+      <strong>The glyphs have outlines and shadows.</strong> Game UI text is drawn with a
+      contrasting stroke so it stays legible over anything. To a binariser that stroke
+      is part of the glyph, and it changes the shape Tesseract is trying to match.
+    </li>
+    <li>
+      <strong>The background moves.</strong> Behind the HUD is a village that scrolls, and
+      whose colours vary by base. The same digit sits on a different backdrop in every
+      screenshot. There is no stable paper colour to subtract.
+    </li>
+    <li>
+      <strong>The crop is tiny and has no context.</strong> Tesseract leans on layout
+      analysis and a language model. Given six digits and nothing else, both are dead
+      weight, and the language model is actively harmful: it is happy to decide that a
+      digit is a letter.
+    </li>
+    <li>
+      <strong>The font is not in its training set.</strong> Supercell's numerals are
+      stylised, heavy and tightly spaced. <code>5</code> and <code>6</code> differ by
+      very little once a stroke is added and the thing is 20 pixels tall.
+    </li>
+  </ul>
+
+  <p>
+    You can mitigate some of this. Upscaling helps. A character whitelist helps.
+    Forcing a single-line page segmentation mode helps. We do all three in the
+    fallback path and it is still the worse reader, because none of it addresses the
+    core mismatch: Tesseract is solving a much harder and more general problem than
+    the one in front of us.
+  </p>
+
+  <h2>The alternative: match, do not recognise</h2>
+
+  <p>
+    We do not need to recognise arbitrary text. We need to tell apart ten shapes,
+    always drawn in the same font, at roughly the same size. That is not OCR. That is
+    template matching, and it is a far easier problem.
+  </p>
+
+  <p>The pipeline is four steps.</p>
+
+  <h3>1. Normalise the crop</h3>
+
+  <p>
+    Scale the crop to the height the templates were cut at, threshold it, and invert
+    so glyphs are white on black. The threshold is deliberately high — these are
+    bright glyphs on a darker HUD, and a high cut throws away the background and most
+    of the outline in one move:
+  </p>
+
+<pre>func (r *DigitReader) preprocess(crop *image.Gray) *image.Gray {
+	big := crop
+	if h := crop.Rect.Dy(); h > 0 && h != r.height {
+		big = vision.ResizeSmooth(crop, crop.Rect.Dx()*r.height/h, r.height)
+	}
+	return vision.Invert(vision.Threshold(big, r.glyph))
+}</pre>
+
+  <p>
+    Two thresholds exist because two HUDs differ: <code>250</code> for the player's own
+    storages, <code>225</code> for enemy loot, which is drawn slightly dimmer. These
+    are not magic numbers to be ashamed of. They are a measurement of the game's own
+    rendering, and they are stable because the game is.
+  </p>
+
+  <h3>2. Split into glyphs with connected components</h3>
+
+  <p>
+    A flood fill over the binarised crop gives one bounding box per connected run of
+    white pixels, sorted left to right. No character segmentation heuristics, no
+    projection profiles — the digits do not touch, so the components <em>are</em> the
+    digits.
+  </p>
+
+  <h3>3. Score each glyph against ten templates</h3>
+
+  <p>
+    For each candidate box, resize it to the template's size and take the normalised
+    cross-correlation against all ten digits. Highest score wins:
+  </p>
+
+<pre>func (r *DigitReader) recognize(glyph *image.Gray) (byte, bool) {
+	best, bestDigit := -2.0, -1
+	for d, tmpl := range r.templates {
+		if tmpl == nil {
+			continue
+		}
+		g := glyph
+		if g.Rect.Dy() != tmpl.Rect.Dy() || g.Rect.Dx() != tmpl.Rect.Dx() {
+			g = vision.ResizeSmooth(g, tmpl.Rect.Dx(), tmpl.Rect.Dy())
+		}
+		if s := vision.CorrCoeff(g, tmpl); s > best {
+			best, bestDigit = s, d
+		}
+	}
+	if bestDigit >= 0 && best > minCorrelation {
+		return byte('0' + bestDigit), true
+	}
+	return 0, false
+}</pre>
+
+  <p>
+    Normalised cross-correlation matters more than it looks. It subtracts the mean and
+    divides by the standard deviation of both images, which makes the score indifferent
+    to overall brightness and contrast. A dimmer screenshot does not shift every score
+    downward; it is the <em>shape</em> that is being compared.
+  </p>
+
+  <h3>4. Reject what does not belong</h3>
+
+  <p>
+    This is where most of the accuracy actually lives. Four guards, each one earned by
+    a specific failure:
+  </p>
+
+  <table>
+    <tr>
+      <th>Minimum glyph size</th>
+      <td><code>8&times;20</code> pixels. Kills specks of background that survived the threshold.</td>
+    </tr>
+    <tr>
+      <th>Maximum gap</th>
+      <td>
+        If a component starts more than <code>40</code> pixels after the previous one
+        ended, stop reading. The number has ended and whatever follows is a different
+        UI element.
+      </td>
+    </tr>
+    <tr>
+      <th>Correlation floor</th>
+      <td>
+        Below <code>0.3</code>, emit nothing rather than the best of ten bad guesses.
+        A dropped digit is a loot value of zero, which fails the user's threshold and
+        skips the base. A hallucinated digit might pass it.
+      </td>
+    </tr>
+    <tr>
+      <th>Left edge skip</th>
+      <td>
+        Optional: ignore components in the first <code>10</code> pixels, where the
+        resource icon sits.
+      </td>
+    </tr>
+  </table>
+
+  <p>
+    That last one is the general lesson. When a reader is going to be wrong, you want
+    it wrong in the direction that costs least. Here, reading nothing is cheap and
+    reading a confident wrong number is expensive, so every guard is tuned to fail
+    silent rather than fail plausible.
+  </p>
+
+  <h2>The numbers</h2>
+
+  <p>
+    Measured over a corpus of 80 captured screens, three amounts each:
+  </p>
+
+  <table>
+    <tr><th>Reader</th><th>Correct</th><th>Misread</th></tr>
+    <tr><td>Digit templates</td><td>240 of 240</td><td>0</td></tr>
+    <tr><td>Tesseract, upscaled and whitelisted</td><td>205 of 240</td><td>35</td></tr>
+  </table>
+
+  <p>
+    85% sounds survivable until you work out what it means in practice. Three reads per
+    base, so roughly one base in two carries a wrong number somewhere. The bot would
+    spend a meaningful fraction of its day attacking bases that did not meet the
+    thresholds it was given.
+  </p>
+
+  <h2>So why keep Tesseract at all?</h2>
+
+  <p>
+    Because template matching only works where you have templates, and it degrades
+    badly when its assumptions break. If the game ships a font change, or a screenshot
+    arrives at an unexpected scale, every correlation drops below the floor and the
+    reader returns an empty string. Falling back to a general engine turns a hard
+    failure into a soft one:
+  </p>
+
+<pre>func lootValue(img image.Image, box image.Rectangle, label string) int {
+	crop := vision.CropGray(img, box)
+	if r, err := ocr.Digits(text.SetAttackDigits); err == nil {
+		if v := atoi(r.Read(crop, false)); v &gt; 0 {
+			return v
+		}
+	} else {
+		log.Printf(text.LogLootTemplateFail, label, err)
+	}
+	return tesseractNumber(crop, lootThreshold)
+}</pre>
+
+  <p>
+    Tesseract also still earns its place elsewhere in the codebase. The wall upgrade
+    screen has prices at unpredictable positions in a scrolling menu, which is a
+    layout problem, not a glyph problem — exactly what a general engine is good at.
+    The rule is not <em>never use OCR</em>. It is: use the general tool for the general
+    problem, and stop paying its costs once the problem has become specific.
+  </p>
+
+  <h2>When this applies to you</h2>
+
+  <p>Template matching is the right call when all of these hold:</p>
+
+  <ul>
+    <li>The alphabet is small and closed — ten digits, a handful of states, a fixed set of icons.</li>
+    <li>The rendering is yours to depend on: same font, same scale, same application.</li>
+    <li>You can cut templates once and keep them, which is minutes of work.</li>
+    <li>A wrong answer costs more than no answer.</li>
+  </ul>
+
+  <p>
+    It is the wrong call for anything with an open alphabet, variable fonts, or text
+    whose position you cannot predict. That is what Tesseract is for, and it is good
+    at it.
+  </p>
+
+  <blockquote>
+    <p>
+      The whole digit reader is about 100 lines of Go with no dependencies beyond the
+      standard library and <code>golang.org/x/image</code> for resampling. The source
+      is at <a href="https://github.com/DXNNX/DXClash">github.com/DXNNX/DXClash</a>,
+      in <code>internal/ocr</code> and <code>internal/vision</code>.
+    </p>
+  </blockquote>
+
+</div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <p>Copyright &copy; 2026 DXNNX. All rights reserved.</p>
+    <p><a href="./">DXClash</a> &middot; <a href="https://github.com/DXNNX/DXClash">Source</a> &middot; Clash of Clans is a trademark of Supercell Oy; DXClash is not affiliated with or endorsed by Supercell.</p>
+  </div>
+</footer>
+
+</body>
+</html>
