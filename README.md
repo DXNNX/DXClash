@@ -58,6 +58,8 @@ your emulator from the dropdown. The indicator turns green and reads
 lists what to check; the bot log at
 `%APPDATA%\DXClash\` records every ADB command and its reply.
 
+<img src="assets/screenshots/main-tab.png" width="520" alt="The Main tab, with the emulator connected and the attack counters at zero">
+
 ### 6. Build the army in-game
 
 The bot picks cards by their position in the deployment bar, not by what
@@ -75,7 +77,17 @@ anything below is skipped. **Max** values decide when to stop: the bot
 halts once a checked storage reaches its maximum, and unchecked storages
 are ignored. Most people set the maximums to their storage capacity.
 
-### 8. Zoom in and start
+<img src="assets/screenshots/attack-settings.png" width="520" alt="The Attack Settings tab: loot minimums, army composition and storage maximums">
+
+### 8. Wall upgrades, if you want them
+
+Tick **Enable Wall Upgrades** and the bot spends what it farmed on walls
+once your storages are full, buying at the **Target Wall Cost** you set.
+Leave it off and it simply stops when the storages fill.
+
+<img src="assets/screenshots/wall-upgrades.png" width="520" alt="The lower half of the Attack Settings tab, showing the wall upgrade options">
+
+### 9. Zoom in and start
 
 Leave the home village fully zoomed in. Wall upgrades work from
 screenshots of the village and the builder menu, so the camera has to be
