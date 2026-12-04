@@ -3,23 +3,35 @@
 package text
 
 const (
-	UpdateAPILatest = "https://api.github.com/repos/DXNNX/DXClash/releases/latest"
+	// Tags, not releases: a tag is pushed with every version, while a release
+	// has to be published by hand, and the app must not go quiet when one is
+	// missing.
+	UpdateAPIBase      = "https://api.github.com/repos/DXNNX/DXClash"
+	UpdateAPITags      = "/git/matching-refs/tags/"
+	UpdateAPITagObject = "/git/tags/%s"
+
+	// The page for one tag, which shows its annotation.
+	UpdateWebTag = "https://github.com/DXNNX/DXClash/releases/tag/%s"
+
 	UpdateUserAgent = "DXClash/%s"
 	UpdateAccept    = "application/vnd.github+json"
+
+	TagObjectType = "tag"
 
 	HeaderUserAgent = "User-Agent"
 	HeaderAccept    = "Accept"
 )
 
 const (
-	ErrUpdateStatus  = "the release API answered %d"
+	ErrUpdateStatus  = "the GitHub API answered %d"
 	ErrUpdateRequest = "build the update request: %w"
-	ErrUpdateDecode  = "read the release API answer: %w"
-	ErrUpdateNoTag   = "the latest release has no tag"
+	ErrUpdateDecode  = "read the GitHub API answer: %w"
+	ErrUpdateNoTag   = "the repository has no readable version tag"
 )
 
 const (
-	LogUpdateChecking = "[UPDATE] Asking GitHub for the latest release"
+	LogUpdateChecking = "[UPDATE] Asking GitHub for the latest tag"
+	LogUpdateNoNotes  = "[UPDATE] Tag %s carries no annotation: showing it without notes"
 	LogUpdateFailed   = "[UPDATE] Could not check for updates: %v"
 	LogUpdateCurrent  = "[UPDATE] Running %s, latest is %s: up to date"
 	LogUpdateFound    = "[UPDATE] Running %s, latest is %s: an update is available"
@@ -31,7 +43,7 @@ const (
 	DlgUpdateOpen  = "Open GitHub"
 	DlgUpdateLater = "Later"
 
-	UpdateNoNotes = "Open GitHub to download it."
+	UpdateNoNotes = "Open GitHub to see what changed and download it."
 )
 
 const (
@@ -73,3 +85,5 @@ const (
 
 	UIInfoCopyright = "Copyright (c) 2026 DXNNX. All rights reserved."
 )
+
+const RefTagsPrefix = "refs/tags/"

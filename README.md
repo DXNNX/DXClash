@@ -8,6 +8,32 @@ the army you configure, and stops once your storages are full.
 
 <img src="assets/icon/dxclash.svg" width="96" alt="DXClash">
 
+## Requirements
+
+### To run it
+
+| | |
+|---|---|
+| Windows | 10 or 11, 64-bit |
+| Emulator | MuMu Player or BlueStacks, set to **1920x1080** landscape |
+| Emulator setting | ADB debugging enabled |
+| Game | Clash of Clans installed in the emulator and logged in |
+| Disk | ~55 MB for the unpacked folder |
+| Network | only for the update check; the bot itself works offline |
+
+Nothing else has to be installed. `adb` and Tesseract OCR ship inside the
+release folder.
+
+### To build it
+
+| | |
+|---|---|
+| Go | 1.26 or later |
+| C compiler | gcc on `PATH` (MinGW), required by Fyne |
+| Tesseract-OCR | to copy into the build; see the Build section |
+| objdump, strip | optional (MinGW); without them the whole Tesseract folder ships, debug symbols and all |
+| Python | only to regenerate the icon with the scripts in `tools/` |
+
 ## Setup
 
 ### 1. Unpack the release
@@ -134,17 +160,23 @@ Settings live in `%APPDATA%\DXClash\dxclash_settings.json`.
 
 ## Updates
 
-On startup the window asks GitHub for the latest release. If it is newer
-than the running build, a dialog offers to open the release page in your
-browser; **Later** dismisses it and the bot carries on. A machine with no
-network, or one where the check fails for any other reason, starts as
-usual and the reason goes to the log.
+On startup the window asks GitHub for the highest version tag. If it is
+newer than the running build, a dialog shows what changed and offers to
+open that tag's page in your browser; **Later** dismisses it and the bot
+carries on. A machine with no network, or one where the check fails for
+any other reason, starts as usual and the reason goes to the log.
+
+The check reads **tags, not releases**. Every version is pushed as an
+annotated tag, while publishing a release is a manual step that can be
+forgotten, and the app must not go quiet when one is missing. The tag's
+annotation is the changelog the dialog shows, so each tag is written with
+a description of what changed in it.
 
 The request carries nothing but the version being run, so the check cannot
 identify who is asking.
 
-Release builds take their version from the git tag, so the comparison only
-works on a build made by `build.ps1` from a tagged checkout.
+Builds take their version from the git tag, so the comparison only works
+on a build made by `build.ps1` from a tagged checkout.
 
 The Info tab carries the same check behind a button, which answers either
 way, along with the version, a link to this repository and the Discord
