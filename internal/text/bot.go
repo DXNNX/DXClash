@@ -1,0 +1,118 @@
+// Copyright (c) 2026 DXNNX. DXClash, all rights reserved.
+
+package text
+
+const CoCPackage = "com.supercell.clashofclans"
+
+const (
+	ActionTap   = "tap"
+	ActionSwipe = "swipe"
+)
+
+const (
+	LogBotStart              = "main() called with: %+v"
+	LogBotDevice             = "[DEBUG] Using ADB device: %s (BlueStacks=%v)"
+	LogBotLoopStart          = "=== Starting new bot loop ==="
+	LogBotFirstCheck         = "=== Checking storages before the first attack (wall upgrades are on) ==="
+	LogBotFirstCheckNo       = "Wall upgrades are off: skipping the storage check before the first attack"
+	LogBotFirstCheckEr       = "Storage check before the first attack failed: %v"
+	LogBotLoopError          = "Exception in main loop: %v"
+	LogBotRecovering         = "Attempting to recover and continue bot (attack #%d)..."
+	LogBotPanic              = "panic: %v\n%s"
+	LogBotHeroEvent          = "Calling HeroCountEvent..."
+	LogBotAttackWait         = "Attack in progress - waiting for completion..."
+	LogBotAttackTime         = "[MAIN] Attack time: %.0fs, monitoring=%v, should_skip=%v"
+	LogBotSkipTrigger        = "[MAIN] Percentage monitor triggered skip - ending attack early"
+	LogBotAttackSaved        = "Attack #%d %s - status saved for UI"
+	LogBotReturnHomeSeen     = "Return Home found after %.0fs: the attack is over"
+	LogBotReturnHomeLookFail = "Could not look for Return Home: %v"
+	LogBotReturnHome         = "Executing final taps to return to base..."
+	LogBotTapped             = "Tapped at (%d, %d)"
+	LogBotLoopDone           = "Full event series completed in %.2f seconds. Restarting..."
+	LogBotHeadlessFail       = "bot: %v"
+)
+
+const (
+	AttackCompleted = "completed"
+	AttackSkipped   = "percentage_skip"
+)
+
+const (
+	MsgCoCNotRunning   = "[AUTO-STOP] Clash of Clans is not running in the emulator. Stopping bot."
+	MsgCoCClosedMidAtk = "[AUTO-STOP] Clash of Clans closed during attack. Stopping bot."
+)
+
+const (
+	LogLootReadError  = "[ThresholdCheck] read_loot() raised: %v"
+	LogLootScanned    = "Scanned Loot: Gold=%d, Elixir=%d, Dark Elixir=%d"
+	LogLootNoneFound  = "No loot detected after retries - proceeding to skip this base"
+	LogLootLoading    = "Detected possible loading screen - retry %d/%d after %.1fs"
+	LogLootMeets      = "Loot meets thresholds! Attacking."
+	LogLootBelow      = "Loot does NOT meet thresholds. Skipping base..."
+	LogLootSkipTapped = "Clicked skip at %v, waiting %.0f seconds before re-scanning..."
+)
+
+const (
+	LogHeroScriptError = "Error running hero count script: %v"
+	LogHeroScriptStart = "Running attack script for %d heroes (%d actions)"
+	LogHeroProgress    = "Progress: %d/%d actions completed"
+	LogHeroScriptDone  = "%d hero attack sequence completed - %d actions executed"
+
+	LogClickDone   = "[CLICK] Clicked at (%d, %d)"
+	LogClickFailed = "[CLICK] WARNING: All click methods failed for (%d, %d)"
+)
+
+const (
+	LogMonitorSkipCallback  = "[MONITOR] Skip callback triggered - executing skip sequence..."
+	LogMonitorCompleteEarly = "[MONITOR] Attack completion detected - ending monitoring early"
+	LogMonitorResult        = "[MONITOR] Monitoring completed: %+v"
+)
+
+const (
+	LogStorageCurrent   = "Current storages: Gold=%d, Elixir=%d, Dark Elixir=%d"
+	LogStorageMax       = "Max thresholds: Gold=%d, Elixir=%d, Dark Elixir=%d"
+	LogStorageBelowMax  = "Storage thresholds not met, continuing bot loop."
+	LogStorageAtMax     = "Storage threshold(s) met. Checking for wall upgrades..."
+	LogWallDisabled     = "Wall upgrades disabled in settings."
+	LogWallEnabled      = "Wall upgrades enabled! Target cost: %s"
+	LogWallExhausted    = "Wall not found after all retries - assuming no more wall upgrades. Stopping bot."
+	LogWallDone         = "Wall upgrades completed! Total upgrades: %d"
+	LogWallContinue     = "Continuing bot after wall upgrades..."
+	LogWallNonePerormed = "No wall upgrades performed or none found."
+	LogBotStopping      = "Stopping bot - storage thresholds met and no wall upgrades performed."
+)
+
+const (
+	FlagBot          = "--bot"
+	ErrNotEnoughArgs = "Not enough arguments for bot mode: --bot hero minGold minElixir minDark maxGold maxElixir maxDark [troops] [siege 0|1] [taps]"
+	ErrArgNotNumber  = "argument %d (%q) is not a number\n"
+)
+
+const (
+	KindTroop = "troop"
+	KindSiege = "siege"
+	KindHero  = "hero"
+	KindSpell = "spell"
+)
+
+const (
+	ErrNoAttack         = "no attack named %q: %w"
+	ErrAttackNoBar      = "attack %q declares no deployment bar"
+	LogAttackLoaded     = "Attack %q: %d units (%d heroes available, %d requested)"
+	LogAttackBadSlot    = "Attack unit %q asks for slot %d, but the bar has %d slots - skipped"
+	LogAttackFewHeroes  = "Attack asks for %d heroes but the army declares %d"
+	LogAttackCompiled   = "Attack compiled to %d actions"
+	LogAttackNoSiege    = "No siege machine in the army: %q is skipped"
+	LogAttackTroopShare = "Troop card %d (slot %d) gets %d of the recorded drops"
+)
+
+const NameTroopCard = "troop"
+
+const LogAttackAbility = "Firing the ability of %q (slot %d)"
+
+const FollowLastHero = "lastHero"
+
+const (
+	LogAttackFollowing      = "Dropping %q where the last hero landed, at (%d, %d)"
+	LogAttackNoHeroToFollow = "No hero was deployed, so %q falls back to its recorded point (%d, %d)"
+)

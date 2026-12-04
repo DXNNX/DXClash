@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+/dist/
+*.exe
+*.dll
+*.test
+*.out
+
+# Vendored binaries (fetched at build time, see build.ps1: ADB_SRC / TESSERACT_SRC)
+/third_party/adb/
+/third_party/tesseract/
+
+# Go
+/vendor/
+*.prof
+coverage.*
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+Desktop.ini

@@ -1,0 +1,212 @@
+// Copyright (c) 2026 DXNNX. DXClash, all rights reserved.
+
+package bot
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"runtime/debug"
+	"strings"
+	"time"
+
+	"dxclash/internal/adb"
+	"dxclash/internal/game"
+	"dxclash/internal/runctl"
+	"dxclash/internal/settings"
+	"dxclash/internal/status"
+	"dxclash/internal/text"
+)
+
+const pidofTimeout = 5 * time.Second
+
+type Config struct {
+	HeroCount                         int
+	TroopCount                        int
+	TapsPerTroop                      int
+	UseSiegeMachine                   bool
+	MinGold, MinElixir, MinDarkElixir int
+	MaxGold, MaxElixir, MaxDarkElixir int
+}
+
+func Run(ctx context.Context, cfg Config) error {
+	defer runctl.Recover()
+	log.Printf(text.LogBotStart, cfg)
+
+	if adb.Default.Device() == "" && adb.Default.EnsureDevice(false) == "" {
+		return errors.New(text.ErrNoDeviceAvailable)
+	}
+	log.Printf(text.LogBotDevice, adb.Default.Device(), adb.Default.IsBlueStacks())
+
+	if stop := checkStoragesOnStart(ctx, cfg); stop {
+		return nil
+	}
+
+	attacks := 0
+	for {
+		stop, err := iteration(ctx, cfg, &attacks)
+		if stop {
+			return nil
+		}
+		if err != nil {
+			log.Printf(text.LogBotLoopError, err)
+			_ = status.WriteStatus(text.StatusErrorRecover, status.Data{
+				text.KeyError: err.Error(), text.KeyAttacks: attacks,
+			})
+			log.Printf(text.LogBotRecovering, attacks)
+			runctl.Sleep(ctx, recoverPause)
+		}
+	}
+}
+
+func checkStoragesOnStart(ctx context.Context, cfg Config) (stop bool) {
+	if !settings.Load().WallUpgradesEnabled {
+		log.Print(text.LogBotFirstCheckNo)
+		return false
+	}
+	log.Print(text.LogBotFirstCheck)
+	stop, err := checkStorages(ctx, cfg, 0)
+	if err != nil {
+		log.Printf(text.LogBotFirstCheckEr, err)
+		return false
+	}
+	return stop
+}
+
+func iteration(ctx context.Context, cfg Config, attacks *int) (stop bool, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			if _, ok := r.(runctl.Stopped); ok {
+				panic(r)
+			}
+			log.Printf(text.LogBotPanic, r, debug.Stack())
+			err = fmt.Errorf(text.ErrPanic, r)
+		}
+	}()
+
+	if !isCocRunning() {
+		gameClosed(text.MsgCoCNotRunning)
+		return true, nil
+	}
+	log.Print(text.LogBotLoopStart)
+	start := time.Now()
+	openAttackScreen(ctx)
+
+	gold, elixir, darkElixir := findBase(ctx, cfg, *attacks)
+
+	log.Print(text.LogBotHeroEvent)
+	runAttack(ctx, cfg)
+	*attacks++
+
+	skipped, closed := waitForAttack(ctx)
+	if closed {
+		return true, nil
+	}
+	status.SaveAttack(gold, elixir, darkElixir, skipped, *attacks, "")
+	log.Printf(text.LogBotAttackSaved, *attacks, attackOutcome(skipped))
+
+	returnHome(ctx)
+	log.Printf(text.LogBotLoopDone, time.Since(start).Seconds())
+	runctl.Sleep(ctx, loopStartPause)
+
+	return checkStorages(ctx, cfg, *attacks)
+}
+
+func openAttackScreen(ctx context.Context) {
+	runctl.Sleep(ctx, loopStartPause)
+	for _, p := range attackMenuTaps {
+		click(ctx, p)
+	}
+	runctl.Sleep(ctx, afterMenuPause)
+}
+
+func waitForAttack(ctx context.Context) (skipped, closed bool) {
+	mon := startMonitor(ctx)
+	defer mon.stop()
+
+	log.Print(text.LogBotAttackWait)
+	start := time.Now()
+	lastLook := time.Now()
+	for {
+		elapsed := time.Since(start).Seconds()
+		if elapsed >= attackDuration {
+			return mon.shouldSkip.Load(), false
+		}
+		if time.Since(lastLook).Seconds() >= returnHomePoll {
+			lastLook = time.Now()
+			if home, err := game.ReturnHomeVisible(); err != nil {
+				log.Printf(text.LogBotReturnHomeLookFail, err)
+			} else if home {
+				log.Printf(text.LogBotReturnHomeSeen, elapsed)
+				return mon.shouldSkip.Load(), false
+			}
+		}
+		if !isCocRunning() {
+			gameClosed(text.MsgCoCClosedMidAtk)
+			return false, true
+		}
+		if int(elapsed)%attackLogEvery == 0 {
+			log.Printf(text.LogBotAttackTime, elapsed, mon.monitoring.Load(), mon.shouldSkip.Load())
+		}
+		if mon.shouldSkip.Load() {
+			log.Print(text.LogBotSkipTrigger)
+			return true, false
+		}
+		runctl.Sleep(ctx, attackPollInterval)
+	}
+}
+
+func attackOutcome(skipped bool) string {
+	if skipped {
+		return text.AttackSkipped
+	}
+	return text.AttackCompleted
+}
+
+func returnHome(ctx context.Context) {
+	log.Print(text.LogBotReturnHome)
+	runctl.Sleep(ctx, beforeHomePause)
+	for i, t := range homeTaps {
+		adb.Default.Tap(t.X, t.Y)
+		log.Printf(text.LogBotTapped, t.X, t.Y)
+		if i < len(homeTaps)-1 {
+			runctl.Sleep(ctx, betweenHomeTaps)
+		}
+	}
+}
+
+func gameClosed(msg string) {
+	log.Print(msg)
+	status.LogADB([]string{text.TagAutoStop}, text.TagGameClosed, msg, "")
+	_ = status.WriteStatus(text.StatusCoCClosed, nil)
+}
+
+func isCocRunning() bool {
+	res := adb.Default.Shell(pidofTimeout, text.ADBCmdPidof, text.CoCPackage)
+	if res == nil || res.ReturnCode != 0 {
+		return false
+	}
+	fields := strings.Fields(string(res.Stdout))
+	if len(fields) == 0 {
+		return false
+	}
+	for _, f := range fields {
+		if !isDigits(f) {
+			return false
+		}
+	}
+	return true
+}
+
+func isDigits(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, c := range s {
+		if c < '0' || c > '9' {
+			return false
+		}
+	}
+	return true
+}

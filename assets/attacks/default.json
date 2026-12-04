@@ -1,0 +1,371 @@
+{
+ "name": "Default",
+ "bar": {
+  "y": 955,
+  "slots": [
+   197,
+   350,
+   503,
+   656,
+   809,
+   962,
+   1115,
+   1268,
+   1421
+  ]
+ },
+ "army": [
+  {
+   "slot": 1,
+   "kind": "troop"
+  },
+  {
+   "slot": 2,
+   "kind": "siege"
+  },
+  {
+   "slot": 3,
+   "kind": "hero",
+   "name": "hero 1"
+  },
+  {
+   "slot": 4,
+   "kind": "hero",
+   "name": "hero 2"
+  },
+  {
+   "slot": 5,
+   "kind": "hero",
+   "name": "hero 3"
+  },
+  {
+   "slot": 6,
+   "kind": "hero",
+   "name": "hero 4"
+  },
+  {
+   "slot": 7,
+   "kind": "spell"
+  },
+  {
+   "slot": 8,
+   "kind": "spell"
+  }
+ ],
+ "camera": [
+  {
+   "type": "swipe",
+   "x1": 948,
+   "y1": 191,
+   "x2": 923,
+   "y2": 694,
+   "duration": 377
+  },
+  {
+   "type": "swipe",
+   "x1": 931,
+   "y1": 206,
+   "x2": 877,
+   "y2": 751,
+   "duration": 264
+  },
+  {
+   "type": "swipe",
+   "x1": 923,
+   "y1": 201,
+   "x2": 926,
+   "y2": 504,
+   "duration": 206
+  }
+ ],
+ "steps": [
+  {
+   "slot": 1,
+   "deploy": [
+    {
+     "type": "swipe",
+     "x1": 825,
+     "y1": 194,
+     "x2": 827,
+     "y2": 194,
+     "duration": 82
+    },
+    {
+     "type": "tap",
+     "x": 907,
+     "y": 272
+    },
+    {
+     "type": "swipe",
+     "x1": 978,
+     "y1": 369,
+     "x2": 979,
+     "y2": 369,
+     "duration": 89
+    },
+    {
+     "type": "swipe",
+     "x1": 1039,
+     "y1": 405,
+     "x2": 1040,
+     "y2": 406,
+     "duration": 92
+    },
+    {
+     "type": "swipe",
+     "x1": 1138,
+     "y1": 491,
+     "x2": 1139,
+     "y2": 491,
+     "duration": 104
+    },
+    {
+     "type": "swipe",
+     "x1": 1206,
+     "y1": 539,
+     "x2": 1211,
+     "y2": 545,
+     "duration": 90
+    },
+    {
+     "type": "swipe",
+     "x1": 1300,
+     "y1": 619,
+     "x2": 1300,
+     "y2": 620,
+     "duration": 60
+    },
+    {
+     "type": "swipe",
+     "x1": 620,
+     "y1": 262,
+     "x2": 619,
+     "y2": 262,
+     "duration": 90
+    },
+    {
+     "type": "swipe",
+     "x1": 538,
+     "y1": 347,
+     "x2": 537,
+     "y2": 348,
+     "duration": 109
+    },
+    {
+     "type": "swipe",
+     "x1": 476,
+     "y1": 420,
+     "x2": 468,
+     "y2": 426,
+     "duration": 105
+    },
+    {
+     "type": "swipe",
+     "x1": 383,
+     "y1": 487,
+     "x2": 378,
+     "y2": 491,
+     "duration": 90
+    },
+    {
+     "type": "swipe",
+     "x1": 340,
+     "y1": 524,
+     "x2": 338,
+     "y2": 526,
+     "duration": 109
+    },
+    {
+     "type": "swipe",
+     "x1": 296,
+     "y1": 560,
+     "x2": 294,
+     "y2": 562,
+     "duration": 105
+    },
+    {
+     "type": "swipe",
+     "x1": 244,
+     "y1": 595,
+     "x2": 244,
+     "y2": 597,
+     "duration": 91
+    },
+    {
+     "type": "tap",
+     "x": 218,
+     "y": 648
+    },
+    {
+     "type": "tap",
+     "x": 371,
+     "y": 467
+    },
+    {
+     "type": "swipe",
+     "x1": 541,
+     "y1": 309,
+     "x2": 543,
+     "y2": 308,
+     "duration": 94
+    },
+    {
+     "type": "swipe",
+     "x1": 704,
+     "y1": 245,
+     "x2": 712,
+     "y2": 242,
+     "duration": 90
+    },
+    {
+     "type": "swipe",
+     "x1": 917,
+     "y1": 290,
+     "x2": 921,
+     "y2": 290,
+     "duration": 90
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "deploy": [
+    {
+     "type": "tap",
+     "x": 376,
+     "y": 430
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "deploy": [
+    {
+     "type": "swipe",
+     "x1": 703,
+     "y1": 267,
+     "x2": 701,
+     "y2": 263,
+     "duration": 95
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "deploy": [
+    {
+     "type": "swipe",
+     "x1": 886,
+     "y1": 215,
+     "x2": 886,
+     "y2": 214,
+     "duration": 79
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "deploy": [
+    {
+     "type": "tap",
+     "x": 1005,
+     "y": 289
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "follow": "lastHero",
+   "deploy": [
+    {
+     "type": "tap",
+     "x": 1005,
+     "y": 289
+    },
+    {
+     "type": "swipe",
+     "x1": 866,
+     "y1": 760,
+     "x2": 849,
+     "y2": 295,
+     "duration": 1046
+    },
+    {
+     "type": "swipe",
+     "x1": 794,
+     "y1": 690,
+     "x2": 836,
+     "y2": 553,
+     "duration": 350
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "deploy": [
+    {
+     "type": "tap",
+     "x": 270,
+     "y": 530
+    },
+    {
+     "type": "swipe",
+     "x1": 563,
+     "y1": 545,
+     "x2": 565,
+     "y2": 546,
+     "duration": 67
+    },
+    {
+     "type": "tap",
+     "x": 811,
+     "y": 539
+    },
+    {
+     "type": "tap",
+     "x": 1070,
+     "y": 531
+    },
+    {
+     "type": "tap",
+     "x": 1358,
+     "y": 513
+    },
+    {
+     "type": "swipe",
+     "x1": 992,
+     "y1": 766,
+     "x2": 1041,
+     "y2": 550,
+     "duration": 311
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "deploy": [
+    {
+     "type": "tap",
+     "x": 923,
+     "y": 696
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "ability": true
+  },
+  {
+   "slot": 4,
+   "ability": true
+  },
+  {
+   "slot": 5,
+   "ability": true
+  },
+  {
+   "slot": 6,
+   "ability": true
+  }
+ ]
+}
