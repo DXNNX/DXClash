@@ -26,3 +26,6 @@ coverage.*
 Thumbs.db
 desktop.ini
 Desktop.ini
+
+# Emulator screenshots: local-only test fixtures, never committed
+screen*.png
