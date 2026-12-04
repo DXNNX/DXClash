@@ -132,6 +132,20 @@ DXClash.exe --bot H minGold minElixir minDark maxGold maxElixir maxDark [troops]
 
 Settings live in `%APPDATA%\DXClash\dxclash_settings.json`.
 
+## Updates
+
+On startup the window asks GitHub for the latest release. If it is newer
+than the running build, a dialog offers to open the release page in your
+browser; **Later** dismisses it and the bot carries on. A machine with no
+network, or one where the check fails for any other reason, starts as
+usual and the reason goes to the log.
+
+The request carries nothing but the version being run, so the check cannot
+identify who is asking.
+
+Release builds take their version from the git tag, so the comparison only
+works on a build made by `build.ps1` from a tagged checkout.
+
 ## Attack settings
 
 | Setting | What it does |

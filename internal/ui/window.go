@@ -101,6 +101,7 @@ func Run() {
 	})
 	go w.refreshADBStatus(adbRefreshInterval)
 	go w.pollStatus(statusPollInterval)
+	go w.checkForUpdate(context.Background())
 	w.win.ShowAndRun()
 }
 

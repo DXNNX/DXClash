@@ -8,7 +8,20 @@ if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
 New-Item -ItemType Directory -Force $dist | Out-Null
 
 $env:CGO_ENABLED = '1'
-go build -trimpath -ldflags "-s -w -H windowsgui" -o (Join-Path $dist 'DXClash.exe') .
+
+# Stamp the build with the git tag, so the update check compares against a real
+# version. A working tree with no tag keeps the constant in internal/version.
+$tag = git describe --tags --abbrev=0 2>$null
+if ($LASTEXITCODE -eq 0 -and $tag) {
+    $ver = $tag -replace '^v', ''
+    $verFlag = "-X dxclash/internal/version.Current=$ver"
+    Write-Host "Version: $ver (from git tag $tag)"
+} else {
+    $verFlag = ''
+    Write-Warning "No git tag found: the build keeps its built-in version"
+}
+
+go build -trimpath -ldflags "-s -w -H windowsgui $verFlag" -o (Join-Path $dist 'DXClash.exe') .
 if ($LASTEXITCODE -ne 0) { throw "go build failed" }
 
 $adbSrc = if ($env:ADB_SRC) { $env:ADB_SRC } else { 'third_party\adb' }
