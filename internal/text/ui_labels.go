@@ -63,10 +63,6 @@ const (
 	UIStatusWallDone     = "Wall upgrades completed! %d this session."
 	UIStatusRecovering   = "Temporary issue detected - bot recovering..."
 	UIAttacksRecovering  = "Attacks: %d (recovering)"
-
-	UIBaseLine      = "[Base] Gold: %s | Elixir: %s | Dark Elixir: %s - %s"
-	UIVerdictAttack = "✅ Attacking!"
-	UIVerdictSkip   = "❌ Skipped"
 )
 
 const (
@@ -75,4 +71,12 @@ const (
 	LogUIDeviceSet        = "ADB device set to: %s"
 	LogUIBotTerminating   = "Terminating bot..."
 	LogUIStatusReadFail   = "[UI] Error reading status file: %v"
+)
+
+const (
+	AssetIconGold       = "icons/gold.svg"
+	AssetIconElixir     = "icons/elixir.svg"
+	AssetIconDarkElixir = "icons/dark-elixir.svg"
+	AssetIconAttacking  = "icons/attacking.svg"
+	AssetIconSkipped    = "icons/skipped.svg"
 )

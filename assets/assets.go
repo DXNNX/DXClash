@@ -11,7 +11,7 @@ import (
 	"dxclash/internal/text"
 )
 
-//go:embed attacks/*.json storage_digits/*.png attack_digits/*.png icon/dxclash.png
+//go:embed attacks/*.json storage_digits/*.png attack_digits/*.png icon/dxclash.png icons/*.svg
 var files embed.FS
 
 func Read(name string) ([]byte, error) { return files.ReadFile(name) }

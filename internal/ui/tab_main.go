@@ -41,6 +41,6 @@ func (w *window) mainTab() fyne.CanvasObject {
 	w.botControls = append(w.botControls, w.emu)
 
 	body := container.NewVBox(statusRow, emuRow, buttons,
-		w.basesLabel, w.statusLabel, w.attacksLabel, w.wallLabel)
+		w.basesLabel, w.buildBaseRow(), w.statusLabel, w.attacksLabel, w.wallLabel)
 	return body
 }

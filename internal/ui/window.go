@@ -53,10 +53,14 @@ type window struct {
 
 	startBtn, stopBtn *widget.Button
 	checkBtn          *widget.Button
-	basesLabel        *widget.Label
-	statusLabel       *widget.Label
-	attacksLabel      *widget.Label
-	wallLabel         *widget.Label
+
+	baseRow                           *fyne.Container
+	goldLabel, elixirLabel, darkLabel *widget.Label
+	attackIcon, skipIcon              *canvas.Image
+	basesLabel                        *widget.Label
+	statusLabel                       *widget.Label
+	attacksLabel                      *widget.Label
+	wallLabel                         *widget.Label
 
 	minGold, minElixir, minDark *widget.Entry
 	maxGold, maxElixir, maxDark *widget.Entry

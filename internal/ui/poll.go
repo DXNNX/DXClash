@@ -44,6 +44,12 @@ func (w *window) pollOnce() {
 }
 
 func (w *window) showLifecycle(data status.Data) bool {
+	shown := true
+	defer func() {
+		if shown {
+			w.showBaseRow(false)
+		}
+	}()
 	switch data.String(text.KeyStatus) {
 	case text.StatusMaxStorage:
 		w.statusLabel.SetText(text.UIStatusMaxStorage)
@@ -61,6 +67,7 @@ func (w *window) showLifecycle(data status.Data) bool {
 		w.statusLabel.SetText(text.UIStatusRecovering)
 		w.attacksLabel.SetText(fmt.Sprintf(text.UIAttacksRecovering, data.Int(text.KeyAttacks)))
 	default:
+		shown = false
 		return false
 	}
 	return true
@@ -73,15 +80,11 @@ func (w *window) showBase(data status.Data) {
 	}
 	w.basesLabel.SetText(fmtBases(w.baseCounter))
 
-	verdict := text.UIVerdictAttack
-	if data.Bool(text.KeySkipped) {
-		verdict = text.UIVerdictSkip
-	}
-	w.statusLabel.SetText(fmt.Sprintf(text.UIBaseLine,
-		amount(data.Int(text.KeyGold)),
-		amount(data.Int(text.KeyElixir)),
-		amount(data.Int(text.KeyDarkElixir)),
-		verdict))
+	w.goldLabel.SetText(amount(data.Int(text.KeyGold)))
+	w.elixirLabel.SetText(amount(data.Int(text.KeyElixir)))
+	w.darkLabel.SetText(amount(data.Int(text.KeyDarkElixir)))
+	w.showVerdict(data.Bool(text.KeySkipped))
+	w.showBaseRow(true)
 	w.attacksLabel.SetText(fmtAttacks(data.Int(text.KeyAttacks)))
 	if w.wallEnabled.Checked {
 		w.wallLabel.SetText(fmtWallUpgrades(status.WallCounter()))
