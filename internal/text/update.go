@@ -50,3 +50,26 @@ const (
 	CRLF = "\r\n"
 	LF   = "\n"
 )
+
+const (
+	UITabInfo = "Info"
+
+	UIInfoVersion = "Version %s"
+	UIInfoTagline = "Clash of Clans farming bot for MuMu Player and BlueStacks."
+
+	UIInfoGitHubLabel  = "Source code, releases and issues:"
+	UIInfoGitHubButton = "Open GitHub"
+	UIInfoGitHubURL    = "https://github.com/DXNNX/DXClash"
+
+	UIInfoDiscord       = "Discord: %s"
+	UIInfoDiscordHandle = "@DXNNXCH"
+
+	UIInfoCheckButton  = "Check for Updates"
+	UIInfoChecking     = "Checking..."
+	UIInfoUpToDate     = "You are running the latest version (%s)."
+	UIInfoCheckFailed  = "Could not reach GitHub. Check your connection and try again."
+	DlgTitleUpToDate   = "No Update"
+	DlgTitleCheckError = "Check Failed"
+
+	UIInfoCopyright = "Copyright (c) 2026 DXNNX. All rights reserved."
+)

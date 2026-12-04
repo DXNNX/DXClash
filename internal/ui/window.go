@@ -52,6 +52,7 @@ type window struct {
 	emu     *widget.RadioGroup
 
 	startBtn, stopBtn *widget.Button
+	checkBtn          *widget.Button
 	basesLabel        *widget.Label
 	statusLabel       *widget.Label
 	attacksLabel      *widget.Label
@@ -89,6 +90,7 @@ func Run() {
 	w.win.SetContent(container.NewAppTabs(
 		container.NewTabItem(text.UITabMain, w.mainTab()),
 		container.NewTabItem(text.UITabAttack, w.attackTab()),
+		container.NewTabItem(text.UITabInfo, w.infoTab()),
 	))
 	w.loadSettings()
 	status.Clear()
