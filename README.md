@@ -146,6 +146,12 @@ identify who is asking.
 Release builds take their version from the git tag, so the comparison only
 works on a build made by `build.ps1` from a tagged checkout.
 
+The Info tab carries the same check behind a button, which answers either
+way, along with the version, a link to this repository and the Discord
+handle.
+
+<img src="assets/screenshots/info-tab.png" width="520" alt="The Info tab: version, a GitHub button, the Discord handle and a Check for Updates button">
+
 ## Attack settings
 
 | Setting | What it does |
