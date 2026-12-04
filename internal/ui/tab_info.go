@@ -32,8 +32,6 @@ func (w *window) infoTab() fyne.CanvasObject {
 	githubRow := container.NewVBox(
 		bold(text.UIInfoGitHubLabel), container.NewCenter(github))
 
-	// A Discord username is not a link: nothing opens a profile from a handle,
-	// so it is shown as plain text.
 	discordRow := widget.NewLabelWithStyle(
 		fmt.Sprintf(text.UIInfoDiscord, text.UIInfoDiscordHandle),
 		fyne.TextAlignCenter, fyne.TextStyle{Monospace: true})
@@ -55,8 +53,6 @@ func (w *window) infoTab() fyne.CanvasObject {
 	)
 }
 
-// manualUpdateCheck answers either way, unlike the silent check at startup:
-// someone who pressed the button is owed a result.
 func (w *window) manualUpdateCheck() {
 	w.checkBtn.SetText(text.UIInfoChecking)
 	w.checkBtn.Disable()

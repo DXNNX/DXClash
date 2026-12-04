@@ -41,8 +41,6 @@ func TestNewerComparesVersionsByNumber(t *testing.T) {
 	}
 }
 
-// tagServer answers the two calls Latest makes: the tag listing, and the tag
-// object that carries the annotation.
 func tagServer(t *testing.T, refs, annotation string) *httptest.Server {
 	t.Helper()
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

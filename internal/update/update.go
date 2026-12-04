@@ -1,14 +1,5 @@
 // Copyright (c) 2026 DXNNX. DXClash, all rights reserved.
 
-// Package update asks GitHub whether a newer version of DXClash has been
-// tagged.
-//
-// Tags are the source of truth, not releases: every version is pushed as an
-// annotated tag, while publishing a release is a manual step that can be
-// forgotten. The tag's annotation is the changelog the app shows.
-//
-// Nothing about the machine or the user is sent: the request carries only the
-// version being run, in the User-Agent, so the check cannot identify anyone.
 package update
 
 import (
@@ -27,14 +18,12 @@ import (
 
 const timeout = 10 * time.Second
 
-// Release is a tagged version of DXClash and what changed in it.
 type Release struct {
-	Tag   string // v1.2.3
-	Notes string // the tag's annotation
-	URL   string // the page for this tag on GitHub
+	Tag   string
+	Notes string
+	URL   string
 }
 
-// ref is one entry of the matching-refs listing.
 type ref struct {
 	Ref    string `json:"ref"`
 	Object struct {
@@ -43,13 +32,11 @@ type ref struct {
 	} `json:"object"`
 }
 
-// tagObject is an annotated tag, which carries the message.
 type tagObject struct {
 	Tag     string `json:"tag"`
 	Message string `json:"message"`
 }
 
-// Latest returns the highest version tag in the repository.
 func Latest(ctx context.Context) (Release, error) {
 	return latestFrom(ctx, text.UpdateAPIBase)
 }
@@ -70,8 +57,6 @@ func latestFrom(ctx context.Context, api string) (Release, error) {
 
 	r := Release{Tag: name, URL: fmt.Sprintf(text.UpdateWebTag, name)}
 
-	// A lightweight tag points straight at a commit and carries no message,
-	// so there are no notes to show. That is not an error.
 	if kind != text.TagObjectType {
 		log.Printf(text.LogUpdateNoNotes, name)
 		return r, nil
@@ -85,8 +70,6 @@ func latestFrom(ctx context.Context, api string) (Release, error) {
 	return r, nil
 }
 
-// highest picks the greatest version among the refs, ignoring any tag that is
-// not a version number.
 func highest(refs []ref) (name, sha, kind string) {
 	for _, f := range refs {
 		n := strings.TrimPrefix(f.Ref, text.RefTagsPrefix)
@@ -123,9 +106,6 @@ func get(ctx context.Context, url string, out any) error {
 	return nil
 }
 
-// Check reports the latest version when it is newer than this build. An
-// unreachable or unreadable API is not an error the user should see: the
-// caller is told there is no update and the reason goes to the log.
 func Check(ctx context.Context) (Release, bool) {
 	return checkFrom(ctx, text.UpdateAPIBase)
 }
@@ -145,9 +125,6 @@ func checkFrom(ctx context.Context, api string) (Release, bool) {
 	return r, true
 }
 
-// Newer reports whether want is a later version than have. Both may carry a
-// leading "v". A version that cannot be parsed is never treated as newer, so a
-// malformed tag on GitHub cannot nag everyone to upgrade.
 func Newer(have, want string) bool {
 	h, okH := parse(have)
 	w, okW := parse(want)
@@ -167,8 +144,6 @@ func Newer(have, want string) bool {
 
 const parts = 3
 
-// parse turns "v1.2.3" into {1, 2, 3}. Anything after the patch number, such
-// as a "-rc1" suffix, is ignored; missing parts count as zero.
 func parse(v string) ([parts]int, bool) {
 	var out [parts]int
 	v = strings.TrimSpace(v)

@@ -3,14 +3,10 @@
 package text
 
 const (
-	// Tags, not releases: a tag is pushed with every version, while a release
-	// has to be published by hand, and the app must not go quiet when one is
-	// missing.
 	UpdateAPIBase      = "https://api.github.com/repos/DXNNX/DXClash"
 	UpdateAPITags      = "/git/matching-refs/tags/"
 	UpdateAPITagObject = "/git/tags/%s"
 
-	// The page for one tag, which shows its annotation.
 	UpdateWebTag = "https://github.com/DXNNX/DXClash/releases/tag/%s"
 
 	UpdateUserAgent = "DXClash/%s"

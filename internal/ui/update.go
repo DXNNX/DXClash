@@ -17,10 +17,6 @@ import (
 	"dxclash/internal/version"
 )
 
-// checkForUpdate asks GitHub for the latest release and, when it is newer than
-// this build, offers to open the release page. It runs off the UI thread and
-// says nothing when the check fails or the build is current, so a machine with
-// no network just starts the bot as usual.
 func (w *window) checkForUpdate(ctx context.Context) {
 	r, ok := update.Check(ctx)
 	if !ok {
@@ -54,8 +50,6 @@ func (w *window) openURL(raw string) {
 
 const notesLines = 6
 
-// releaseSummary trims the release notes down to something that fits in a
-// dialog. Releases with no notes still get a line telling the user what to do.
 func releaseSummary(r update.Release) string {
 	notes := strings.TrimSpace(r.Notes)
 	if notes == "" {

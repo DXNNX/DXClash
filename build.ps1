@@ -9,8 +9,6 @@ New-Item -ItemType Directory -Force $dist | Out-Null
 
 $env:CGO_ENABLED = '1'
 
-# Stamp the build with the git tag, so the update check compares against a real
-# version. A working tree with no tag keeps the constant in internal/version.
 $tag = git describe --tags --abbrev=0 2>$null
 if ($LASTEXITCODE -eq 0 -and $tag) {
     $ver = $tag -replace '^v', ''
