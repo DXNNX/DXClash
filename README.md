@@ -8,6 +8,83 @@ the army you configure, and stops once your storages are full.
 
 <img src="assets/icon/dxclash.svg" width="96" alt="DXClash">
 
+## Setup
+
+### 1. Unpack the release
+
+Download `DXClash-vX.Y.Z-windows-amd64.zip` from
+[Releases](https://github.com/DXNNX/DXClash/releases), extract it to a
+folder of its own, and keep the contents together. `DXClash.exe` looks for
+`adb.exe` and the `tesseract\` folder next to itself, so a shortcut to the
+exe is fine but moving the exe out on its own is not: ADB calls and every
+OCR read fail without them.
+
+Windows SmartScreen will warn about an unsigned executable the first time.
+
+### 2. Install an emulator
+
+MuMu Player or BlueStacks. The bot connects over ADB on the ports those
+emulators expose:
+
+| Emulator | Port(s) tried |
+|---|---|
+| MuMu Player | `127.0.0.1:7555` |
+| BlueStacks | `127.0.0.1:5555`, `5556`, `5557`, `5558` |
+
+Any already-connected `localhost:` or `emulator-` device is picked up
+instead, so a non-standard port still works if you run `adb connect`
+yourself first.
+
+### 3. Set the emulator to 1920x1080
+
+**This is not optional.** Every tap, swipe and crop box in the bot is a
+fixed coordinate on a 1920x1080 landscape screen — the deployment bar at
+`y=955`, the village centre at `(960, 540)`, the loot amounts read from
+boxes near the top left. At any other resolution the bot taps empty space
+and the OCR reads nothing.
+
+### 4. Enable ADB debugging
+
+The emulator does not accept connections until you turn this on.
+
+- **MuMu Player**: Settings, then enable ADB.
+- **BlueStacks**: Settings > Advanced > Enable ADB debugging, then restart
+  BlueStacks. Some versions still need `adb connect 127.0.0.1:5555` run by
+  hand once.
+
+### 5. Connect
+
+Start the emulator and Clash of Clans, then open `DXClash.exe` and pick
+your emulator from the dropdown. The indicator turns green and reads
+`Connected to ...` with the device address. If it stays red, the dialog
+lists what to check; the bot log at
+`%APPDATA%\DXClash\` records every ADB command and its reply.
+
+### 6. Build the army in-game
+
+The deployment bar holds nine cards, and the bot addresses them by
+position, not by what they contain. The slots the attack script expects are
+declared in `assets/attacks/default.json` — troop cards first, then the
+siege machine, then heroes, then spells — and your army has to match that
+order left to right. Set **Troop Types**, **Use Siege Machine** and **Hero
+Count** in the Attack Settings tab to the army you actually built, so the
+bot knows where each card sits.
+
+### 7. Set your loot thresholds
+
+**Min Gold / Elixir / Dark Elixir** decide which bases are worth attacking;
+anything below is skipped. **Max** values decide when to stop: the bot
+halts once a checked storage reaches its maximum, and unchecked storages
+are ignored. Most people set the maximums to their storage capacity.
+
+### 8. Zoom in and start
+
+Leave the home village fully zoomed in. Wall upgrades work from
+screenshots of the village and the builder menu, so the camera has to be
+where the bot expects it. Then click **Start Bot**.
+
+Settings are saved to `%APPDATA%\DXClash\dxclash_settings.json`.
+
 ## Build
 
 Requirements: Go 1.26+, gcc on `PATH` (MinGW, needed by Fyne) and
