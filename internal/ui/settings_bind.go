@@ -139,8 +139,8 @@ func (w *window) toggleWallCounter() {
 	}
 	if w.wallEnabled.Checked {
 		w.wallLabel.SetText(fmtWallUpgrades(status.WallCounter()))
-		w.wallLabel.Show()
+		w.wallRow.Show()
 	} else {
-		w.wallLabel.Hide()
+		w.wallRow.Hide()
 	}
 }

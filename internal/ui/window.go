@@ -58,6 +58,7 @@ type window struct {
 	goldLabel, elixirLabel, darkLabel *widget.Label
 	attackIcon, skipIcon              *canvas.Image
 
+	wallRow                                 *fyne.Container
 	sessionRow                              *fyne.Container
 	sessionGold, sessionElixir, sessionDark *widget.Label
 	basesLabel                              *widget.Label

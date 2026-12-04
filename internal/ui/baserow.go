@@ -74,7 +74,6 @@ func (w *window) buildSessionRow() fyne.CanvasObject {
 	w.sessionElixir = monoLabel()
 	w.sessionDark = monoLabel()
 	w.sessionRow = container.NewCenter(container.NewHBox(
-		bold(text.UISessionTotal),
 		amountCell(text.AssetIconGold, w.sessionGold),
 		amountCell(text.AssetIconElixir, w.sessionElixir),
 		amountCell(text.AssetIconDarkElixir, w.sessionDark),

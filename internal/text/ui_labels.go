@@ -20,9 +20,9 @@ const (
 	UIStartBot       = "Start Bot"
 	UIStopBot        = "Stop Bot"
 	UIIdleText       = "Thanks for using DXClash! Hope you enjoy!"
-	UIBasesChecked   = "Bases Checked: %d"
-	UIAttacks        = "Attacks: %d"
-	UIWallUpgrades   = "Wall Upgrades: %d"
+	UIBasesChecked   = "Bases checked: %d"
+	UIAttacks        = "%d"
+	UIWallUpgrades   = "%d"
 	UIConnectingTo   = "Connecting to %s..."
 	UIBotRunning     = "Bot running - waiting for status update..."
 	UIBotStopped     = "Bot stopped - ready to start"
@@ -57,12 +57,12 @@ var UITroopOptions = []string{"1", "2", "3"}
 
 const (
 	UIStatusMaxStorage   = "Max storage reached! Bot stopped. Click Start to resume."
-	UIAttacksMaxStorage  = "Attacks: (stopped - max storage)"
+	UIAttacksMaxStorage  = "stopped - max storage"
 	UIStatusCoCClosed    = "Clash of Clans is not running - bot stopped."
 	UIStatusWallProgress = "Upgrading walls... %v"
 	UIStatusWallDone     = "Wall upgrades completed! %d this session."
 	UIStatusRecovering   = "Temporary issue detected - bot recovering..."
-	UIAttacksRecovering  = "Attacks: %d (recovering)"
+	UIAttacksRecovering  = "%d (recovering)"
 )
 
 const (
@@ -79,6 +79,11 @@ const (
 	AssetIconDarkElixir = "icons/dark-elixir.svg"
 	AssetIconAttacking  = "icons/attacking.svg"
 	AssetIconSkipped    = "icons/skipped.svg"
+	AssetIconAttacks    = "icons/attacks.svg"
+	AssetIconWalls      = "icons/walls.svg"
 )
 
-const UISessionTotal = "Session total:"
+const (
+	UICurrentBase = "Current base"
+	UIThisSession = "This session"
+)
