@@ -45,6 +45,7 @@ func Run(ctx context.Context, cfg Config) error {
 
 	attacks := 0
 	var session game.Loot
+	status.SetSessionLoot(0, 0, 0)
 	for {
 		stop, err := iteration(ctx, cfg, &attacks, &session)
 		if stop {
@@ -105,8 +106,8 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 		return true, nil
 	}
 	*session = session.Add(collectGained())
-	status.SaveAttackWithSession(gold, elixir, darkElixir, skipped, *attacks, "",
-		session.Gold, session.Elixir, session.DarkElixir)
+	status.SetSessionLoot(session.Gold, session.Elixir, session.DarkElixir)
+	status.SaveAttack(gold, elixir, darkElixir, skipped, *attacks, "")
 	log.Printf(text.LogBotAttackSaved, *attacks, attackOutcome(skipped))
 
 	returnHome(ctx)

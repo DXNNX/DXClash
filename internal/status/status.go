@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"sync"
 	"time"
 
 	"dxclash/internal/paths"
@@ -15,6 +16,26 @@ import (
 )
 
 type Data map[string]any
+
+var session struct {
+	mu                 sync.Mutex
+	gold, elixir, dark int
+}
+
+func SetSessionLoot(gold, elixir, dark int) {
+	session.mu.Lock()
+	defer session.mu.Unlock()
+	session.gold, session.elixir, session.dark = gold, elixir, dark
+}
+
+func addSessionLoot(data Data) Data {
+	session.mu.Lock()
+	defer session.mu.Unlock()
+	data[text.KeySessionGold] = session.gold
+	data[text.KeySessionElixir] = session.elixir
+	data[text.KeySessionDark] = session.dark
+	return data
+}
 
 func Write(data Data) error {
 	file := paths.StatusFile()
@@ -30,7 +51,7 @@ func Write(data Data) error {
 }
 
 func WriteStatus(name string, extra Data) error {
-	data := Data{text.KeyStatus: name}
+	data := addSessionLoot(Data{text.KeyStatus: name})
 	for k, v := range extra {
 		data[k] = v
 	}
@@ -38,31 +59,15 @@ func WriteStatus(name string, extra Data) error {
 }
 
 func SaveAttack(gold, elixir, darkElixir int, skipped bool, attacks int, baseID string) {
-	saveAttack(Data{}, gold, elixir, darkElixir, skipped, attacks, baseID)
-}
-
-func SaveAttackWithSession(gold, elixir, darkElixir int, skipped bool, attacks int, baseID string,
-	sessionGold, sessionElixir, sessionDark int) {
-	saveAttack(Data{
-		text.KeySessionGold:   sessionGold,
-		text.KeySessionElixir: sessionElixir,
-		text.KeySessionDark:   sessionDark,
-	}, gold, elixir, darkElixir, skipped, attacks, baseID)
-}
-
-func saveAttack(extra Data, gold, elixir, darkElixir int, skipped bool, attacks int, baseID string) {
 	var id any
 	if baseID != "" {
 		id = baseID
 	}
-	data := Data{
+	err := Write(addSessionLoot(Data{
 		text.KeyGold: gold, text.KeyElixir: elixir, text.KeyDarkElixir: darkElixir,
 		text.KeySkipped: skipped, text.KeyAttacks: attacks, text.KeyBaseID: id,
-	}
-	for k, v := range extra {
-		data[k] = v
-	}
-	if err := Write(data); err != nil {
+	}))
+	if err != nil {
 		log.Printf(text.LogStatusSaveFail, err)
 	}
 }
@@ -100,8 +105,11 @@ func (d Data) String(key string) string {
 }
 
 func (d Data) Int(key string) int {
-	if f, ok := d[key].(float64); ok {
-		return int(f)
+	switch v := d[key].(type) {
+	case float64:
+		return int(v)
+	case int:
+		return v
 	}
 	return 0
 }
