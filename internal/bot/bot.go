@@ -94,13 +94,13 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 	log.Print(text.LogBotLoopStart)
 	start := time.Now()
 	claimStarBonus(ctx)
+
+	// Zoom out on the village, before the search starts: the camera the
+	// search leaves behind is the one the scouting screens inherit.
+	zoomOut(ctx)
 	openAttackScreen(ctx)
 
 	gold, elixir, darkElixir := findBase(ctx, cfg, *attacks)
-
-	// The scouting screen opens on its own close-in camera, so the zoom
-	// belongs here, on the base about to be attacked, not on the village.
-	zoomOut(ctx)
 
 	log.Print(text.LogBotHeroEvent)
 	runAttack(ctx, cfg)
