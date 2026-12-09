@@ -4,7 +4,8 @@ Copyright (c) 2026 DXNNX. All rights reserved. See [LICENSE](LICENSE).
 
 Clash of Clans farming bot for MuMu Player and BlueStacks, written in Go.
 It finds bases that meet your loot minimums, plays a recorded attack with
-the army you configure, and stops once your storages are full.
+the army you configure, and stops once your storages are full. Updated for
+new COC UI and request daily star bonus.
 
 <img src="assets/icon/dxclash.svg" width="96" alt="DXClash">
 
