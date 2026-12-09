@@ -18,6 +18,8 @@ const (
 	attackPollInterval = 1.0
 	returnHomePoll     = 10.0
 
+	afterZoomPause = 1.0
+
 	afterClaimPause   = 5.0
 	betweenRewardTaps = 3.0
 	rewardTaps        = 4
@@ -27,6 +29,16 @@ const (
 	minSwipePause   = 0.2
 	monitorInterval = 10.0
 	endBattlePause  = 3.0
+)
+
+// Pinch gap, as a fraction of the screen's long side. One shut pinch per
+// attack; raise pinchRepeats to reach the widest view in a single pass
+// from a close-in camera.
+const (
+	pinchFrom    = 0.30
+	pinchTo      = 0.02
+	pinchSteps   = 24
+	pinchRepeats = 1
 )
 
 const (

@@ -12,6 +12,7 @@ import (
 type Client struct {
 	mu     sync.Mutex
 	device string
+	touch  Touch
 }
 
 var Default = &Client{}

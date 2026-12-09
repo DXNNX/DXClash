@@ -45,6 +45,12 @@ const (
 )
 
 const (
+	LogZoomOut     = "Zooming the village out with a pinch"
+	LogZoomOutDone = "Zoom out done: the camera is on the whole village"
+	LogZoomOutFail = "Could not zoom out: %v"
+)
+
+const (
 	AttackCompleted = "completed"
 	AttackSkipped   = "percentage_skip"
 )

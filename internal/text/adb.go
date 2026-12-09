@@ -5,26 +5,45 @@ package text
 const ADBDefaultExe = "adb"
 
 const (
-	ADBArgDevice      = "-s"
-	ADBCmdDevices     = "devices"
-	ADBCmdConnect     = "connect"
-	ADBCmdShell       = "shell"
-	ADBCmdExecOut     = "exec-out"
-	ADBCmdPull        = "pull"
-	ADBCmdStartServer = "start-server"
-	ADBCmdKillServer  = "kill-server"
-	ADBCmdInput       = "input"
-	ADBCmdTap         = "tap"
-	ADBCmdSwipe       = "swipe"
-	ADBCmdTouchscreen = "touchscreen"
-	ADBCmdScreencap   = "screencap"
-	ADBCmdRemove      = "rm"
-	ADBCmdPidof       = "pidof"
-	ADBFlagPNG        = "-p"
-	ADBStdout         = "-"
+	ADBArgDevice        = "-s"
+	ADBCmdDevices       = "devices"
+	ADBCmdConnect       = "connect"
+	ADBCmdShell         = "shell"
+	ADBCmdExecOut       = "exec-out"
+	ADBCmdPull          = "pull"
+	ADBCmdStartServer   = "start-server"
+	ADBCmdKillServer    = "kill-server"
+	ADBCmdInput         = "input"
+	ADBCmdTap           = "tap"
+	ADBCmdSwipe         = "swipe"
+	ADBCmdTouchscreen   = "touchscreen"
+	ADBCmdScreencap     = "screencap"
+	ADBCmdRemove        = "rm"
+	ADBCmdPidof         = "pidof"
+	ADBCmdGetEvent      = "getevent"
+	ADBFlagGetEventList = "-pl"
+	ADBFlagPNG          = "-p"
+	ADBStdout           = "-"
 )
 
 const ADBScreenshotPath = "/sdcard/screen.png"
+
+const (
+	DevInputPrefix    = "/dev/input/"
+	GetEventAddDevice = "add device"
+	GetEventPositionX = "ABS_MT_POSITION_X"
+	GetEventPositionY = "ABS_MT_POSITION_Y"
+	GetEventFieldSep  = ","
+	GetEventMaxField  = "max"
+
+	ShellSendEvent = "sendevent %s %s %s %s;"
+)
+
+const (
+	ErrTouchProbeFailed = "could not list the emulator input devices"
+	ErrNoTouchDevice    = "no touchscreen was found in the emulator"
+	ErrPinchFailed      = "the emulator refused the pinch gesture"
+)
 
 const (
 	ADBStateDevice     = "device"
