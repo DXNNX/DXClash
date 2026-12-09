@@ -31,12 +31,13 @@ const (
 	endBattlePause  = 3.0
 )
 
-// Pinch gap, as a fraction of the screen's long side. One shut pinch per
-// attack; raise pinchRepeats to reach the widest view in a single pass
-// from a close-in camera.
+// Pinch gap, as a fraction of the screen's long side. The fingers start
+// together and spread apart, which is the direction that widens the view
+// on this emulator. One pinch per attack; raise pinchRepeats to reach the
+// widest view in a single pass from a close-in camera.
 const (
-	pinchFrom    = 0.30
-	pinchTo      = 0.02
+	pinchFrom    = 0.02
+	pinchTo      = 0.30
 	pinchSteps   = 24
 	pinchRepeats = 1
 )

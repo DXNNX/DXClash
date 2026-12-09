@@ -116,8 +116,8 @@ func axisMax(line string) int {
 }
 
 // Pinch drags two fingers along the screen's long axis, from one gap to
-// another, both given as a fraction of that axis. Closing the gap zooms
-// the village out; opening it zooms in.
+// another, both given as a fraction of that axis. Which direction widens
+// the view is the caller's business: see the pinch gaps in the bot.
 //
 // The whole gesture goes in one shell call: split across calls the
 // emulator drops the contact and the camera does not move.
