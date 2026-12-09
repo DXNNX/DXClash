@@ -13,7 +13,13 @@ import (
 	"dxclash/internal/text"
 )
 
+// claimStarBonus clears the Star Bonus screen the game puts up when the
+// bot lands back on the village. Every step waits out an animation, so
+// the pauses are deliberate rather than defensive.
 func claimStarBonus(ctx context.Context) {
+	log.Printf(text.LogStarBonusSettle, villageSettlePause)
+	runctl.Sleep(ctx, villageSettlePause)
+
 	seen, err := game.StarBonusVisible()
 	if err != nil {
 		log.Printf(text.LogStarBonusLookFail, err)
@@ -41,14 +47,33 @@ func claimStarBonus(ctx context.Context) {
 	log.Printf(text.LogStarBonusDone, time.Since(start).Seconds())
 }
 
+// tapContinue waits for the Continue button instead of tapping where it
+// ought to be: the reveal animation decides when it shows up. It keeps
+// looking until the button is gone, so a tap the game swallows is simply
+// tried again on the next pass.
 func tapContinue(ctx context.Context) {
-	switch seen, err := game.ContinueVisible(); {
-	case err != nil:
-		log.Printf(text.LogStarBonusContFail, err)
-	case seen:
-		log.Print(text.LogStarBonusContinue)
-	default:
-		log.Printf(text.LogStarBonusNoCont, continueTap)
+	tapped := false
+	for i := 1; i <= continueTries; i++ {
+		seen, err := game.ContinueVisible()
+		switch {
+		case err != nil:
+			log.Printf(text.LogStarBonusContFail, err)
+		case seen:
+			log.Printf(text.LogStarBonusContinue, i, continueTries)
+			click(ctx, continueTap)
+			tapped = true
+		case tapped:
+			log.Print(text.LogStarBonusContGone)
+			return
+		default:
+			log.Printf(text.LogStarBonusContWait, i, continueTries, continuePoll)
+		}
+		runctl.Sleep(ctx, continuePoll)
 	}
-	click(ctx, continueTap)
+
+	if tapped {
+		log.Printf(text.LogStarBonusContStuck, continueTries)
+		return
+	}
+	log.Printf(text.LogStarBonusContMissing, continueTries)
 }

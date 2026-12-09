@@ -33,15 +33,19 @@ const (
 )
 
 const (
-	LogStarBonusLookFail = "Could not look for the Star Bonus screen: %v"
-	LogStarBonusNone     = "No Star Bonus to claim - going on with the attack cycle"
-	LogStarBonusFound    = "Star Bonus screen found - claiming before the next attack"
-	LogStarBonusClaimed  = "Claim tapped - waiting %.0fs for the reward reveal"
-	LogStarBonusReveal   = "Reward tap %d/%d at (%d, %d)"
-	LogStarBonusContinue = "Continue button found - tapping it"
-	LogStarBonusNoCont   = "Continue button not found at %v - tapping there anyway"
-	LogStarBonusContFail = "Could not look for the Continue button: %v"
-	LogStarBonusDone     = "Star Bonus claimed in %.2f seconds"
+	LogStarBonusSettle      = "Waiting %.0fs for the village to settle before checking the Star Bonus"
+	LogStarBonusLookFail    = "Could not look for the Star Bonus screen: %v"
+	LogStarBonusNone        = "No Star Bonus to claim - going on with the attack cycle"
+	LogStarBonusFound       = "Star Bonus screen found - claiming before the next attack"
+	LogStarBonusClaimed     = "Claim tapped - waiting %.0fs for the reward reveal"
+	LogStarBonusReveal      = "Reward tap %d/%d at (%d, %d)"
+	LogStarBonusContinue    = "Continue button found on check %d/%d - tapping it"
+	LogStarBonusContWait    = "Continue button not up yet - check %d/%d, looking again in %.0fs"
+	LogStarBonusContGone    = "Continue button gone - the reward screen is dismissed"
+	LogStarBonusContStuck   = "Continue tapped but still on screen after %d checks"
+	LogStarBonusContMissing = "Continue button never showed up in %d checks - going on with the attack cycle"
+	LogStarBonusContFail    = "Could not look for the Continue button: %v"
+	LogStarBonusDone        = "Star Bonus claimed in %.2f seconds"
 )
 
 const (

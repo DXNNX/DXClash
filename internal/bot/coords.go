@@ -20,9 +20,20 @@ const (
 
 	afterZoomPause = 1.0
 
-	afterClaimPause   = 5.0
-	betweenRewardTaps = 3.0
-	rewardTaps        = 4
+	// Star Bonus: every step waits at least starBonusAction, since the
+	// reward screens animate and a tap that lands early is swallowed. The
+	// village gets villageSettlePause to finish loading after a battle
+	// before the bot even looks for the Claim button.
+	villageSettlePause = 6.0
+	starBonusAction    = 3.0
+	afterClaimPause    = 5.0
+	betweenRewardTaps  = starBonusAction
+	rewardTaps         = 4
+
+	// Continue is polled rather than tapped blind: it appears whenever the
+	// reveal animation ends, and the poll keeps going until it is gone.
+	continuePoll  = starBonusAction
+	continueTries = 20
 
 	clickPause      = 1.0
 	tapPause        = 0.2
