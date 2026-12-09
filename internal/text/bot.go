@@ -33,6 +33,18 @@ const (
 )
 
 const (
+	LogStarBonusLookFail = "Could not look for the Star Bonus screen: %v"
+	LogStarBonusNone     = "No Star Bonus to claim - going on with the attack cycle"
+	LogStarBonusFound    = "Star Bonus screen found - claiming before the next attack"
+	LogStarBonusClaimed  = "Claim tapped - waiting %.0fs for the reward reveal"
+	LogStarBonusReveal   = "Reward tap %d/%d at (%d, %d)"
+	LogStarBonusContinue = "Continue button found - tapping it"
+	LogStarBonusNoCont   = "Continue button not found at %v - tapping there anyway"
+	LogStarBonusContFail = "Could not look for the Continue button: %v"
+	LogStarBonusDone     = "Star Bonus claimed in %.2f seconds"
+)
+
+const (
 	AttackCompleted = "completed"
 	AttackSkipped   = "percentage_skip"
 )

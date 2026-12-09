@@ -93,6 +93,7 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 	}
 	log.Print(text.LogBotLoopStart)
 	start := time.Now()
+	claimStarBonus(ctx)
 	openAttackScreen(ctx)
 
 	gold, elixir, darkElixir := findBase(ctx, cfg, *attacks)

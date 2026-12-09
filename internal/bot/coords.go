@@ -18,6 +18,10 @@ const (
 	attackPollInterval = 1.0
 	returnHomePoll     = 10.0
 
+	afterClaimPause   = 5.0
+	betweenRewardTaps = 3.0
+	rewardTaps        = 4
+
 	clickPause      = 1.0
 	tapPause        = 0.2
 	minSwipePause   = 0.2
@@ -42,6 +46,10 @@ var (
 		image.Pt(960, 934),
 		image.Pt(961, 934),
 	}
+
+	claimTap    = image.Pt(957, 845)
+	centerTap   = image.Pt(960, 540)
+	continueTap = image.Pt(942, 917)
 
 	endBattleTap  = image.Pt(151, 806)
 	confirmEndTap = image.Pt(1135, 709)

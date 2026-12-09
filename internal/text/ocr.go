@@ -24,6 +24,8 @@ const (
 	WhitelistPercentage = "0123456789%"
 	WhitelistLetters    = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz "
 	WordReturnHome      = "HOME"
+	WordClaim           = "CLAIM"
+	WordContinue        = "CONTIN"
 )
 
 const (

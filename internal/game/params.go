@@ -19,7 +19,9 @@ const (
 	gainedThreshold uint8 = 150
 
 	returnHomeThreshold uint8 = 200
-	returnHomeMinGreen        = 0.18
+
+	buttonLabelThreshold uint8 = 230
+	returnHomeMinGreen         = 0.18
 
 	buttonGreenMinR = 80
 	buttonGreenMaxR = 190
@@ -38,6 +40,11 @@ var (
 	MyGoldCropBox       = vision.Rect(1616, 40, 1830, 75)
 	MyElixirCropBox     = vision.Rect(1616, 115, 1830, 150)
 	MyDarkElixirCropBox = vision.Rect(1678, 181, 1836, 228)
+)
+
+var (
+	ClaimBox    = vision.Rect(930, 805, 1075, 885)
+	ContinueBox = vision.Rect(815, 885, 1070, 950)
 )
 
 var PercentageCropBox = vision.Rect(1768, 787, 1895, 837)
