@@ -7,14 +7,12 @@ const (
 	DlgTitleBotRunning    = "Bot Already Running"
 	DlgTitleCooldown      = "Reconnect Cooldown"
 	DlgTitleBotStopped    = "Bot Stopped"
-	DlgTitleZoomDone      = "Zoom Out Sent"
 )
 
 const (
 	DlgBotRunning = "The bot is already running."
 	DlgCooldown   = "Please wait a few seconds before trying to reconnect to the emulator again."
 	DlgBotStopped = "The bot has been completely stopped and reset. Ready to start again."
-	DlgZoomDone   = "The pinch was sent. Check that the emulator shows the whole village."
 )
 
 const DlgConnectFailed = "Could not connect to %s. Please make sure:\n" +

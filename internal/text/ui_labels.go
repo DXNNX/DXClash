@@ -33,7 +33,6 @@ const (
 	UILootHeading    = "Loot Minimum Values Per Attack"
 	UIStorageHeading = "Storage Maximum Values"
 	UIWallHeading    = "Wall Upgrade Settings"
-	UICameraHeading  = "Camera"
 
 	UIMinGold   = "Min Gold:"
 	UIMinElixir = "Min Elixir:"
@@ -48,10 +47,8 @@ const (
 	UISiege        = "Use Siege Machine"
 	UIHeroCount    = "Hero Count:"
 	UIWallEnable   = "Enable Wall Upgrades (when storage full)"
-	UITestZoom     = "Test Zoom Out"
 	UIWallCost     = "Target Wall Cost:"
 	UIStorageHint  = "Check a box to make the bot stop at that value. Unchecked storages are ignored."
-	UIZoomHint     = "The bot pinches the camera out to the whole village before every attack. Use the button to check it works on your emulator."
 )
 
 var UIHeroOptions = []string{"0", "1", "2", "3", "4"}

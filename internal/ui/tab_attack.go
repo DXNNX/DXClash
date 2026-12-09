@@ -34,22 +34,16 @@ func (w *window) attackTab() fyne.CanvasObject {
 		w.toggleWallCounter()
 	})
 	w.wallCost = newCommaEntry(save)
-	w.zoomTest = w.newZoomTestButton()
 
 	w.botControls = append(w.botControls,
 		w.minGold, w.minElixir, w.minDark,
 		w.maxGold, w.maxElixir, w.maxDark,
 		w.useGold, w.useElixir, w.useDark,
-		w.troops, w.siege, w.troopTaps, w.heroes, w.wallEnabled, w.wallCost,
-		w.zoomTest)
+		w.troops, w.siege, w.troopTaps, w.heroes, w.wallEnabled, w.wallCost)
 
 	hint := widget.NewLabelWithStyle(text.UIStorageHint,
 		fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
 	hint.Wrapping = fyne.TextWrapWord
-
-	zoomHint := widget.NewLabelWithStyle(text.UIZoomHint,
-		fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
-	zoomHint.Wrapping = fyne.TextWrapWord
 
 	return container.NewVScroll(container.NewVBox(
 		centered(bold(text.UILootHeading)), w.lootGrid(),
@@ -66,8 +60,6 @@ func (w *window) attackTab() fyne.CanvasObject {
 			widget.NewLabel(text.UIWallCost),
 			sized(w.wallCost, wallCostWidth, fieldHeight),
 		),
-		centered(bold(text.UICameraHeading)), zoomHint,
-		container.NewCenter(w.zoomTest),
 		bottomPad(),
 	))
 }

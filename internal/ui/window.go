@@ -75,7 +75,6 @@ type window struct {
 	wallCost, troopTaps         *widget.Entry
 
 	botControls []fyne.Disableable
-	zoomTest    *widget.Button
 	loading     bool
 
 	botCancel   context.CancelFunc
