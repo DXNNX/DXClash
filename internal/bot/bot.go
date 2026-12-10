@@ -160,12 +160,12 @@ func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
 			case err != nil:
 				log.Printf(text.LogBotReturnHomeLookFail, err)
 			case pick:
-				// An event's reward pick means this attack is over for the
-				// bot: it ends the battle itself and moves on to the next
-				// base rather than watching the timer run out.
-				log.Printf(text.LogBotPickSeen, elapsed)
-				endBattle(ctx)
-				return true, false
+				// An event's reward pick sits over the battle and covers
+				// Return Home. The bot waits it out rather than tapping
+				// through it, then goes on looking for the end screen.
+				log.Printf(text.LogBotPickSeen, elapsed, battleSettlePause)
+				runctl.Sleep(ctx, battleSettlePause)
+				lastLook = time.Now()
 			case home:
 				log.Printf(text.LogBotReturnHomeSeen, elapsed)
 				return mon.shouldSkip.Load(), false
