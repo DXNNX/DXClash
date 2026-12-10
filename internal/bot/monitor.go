@@ -21,14 +21,14 @@ type monitor struct {
 
 func (m *monitor) stop() { m.cancel() }
 
-func startMonitor(parent context.Context) *monitor {
+func startMonitor(parent context.Context, duration float64) *monitor {
 	ctx, cancel := context.WithCancel(parent)
 	m := &monitor{cancel: cancel}
 	m.monitoring.Store(true)
 	go func() {
 		defer m.monitoring.Store(false)
 		defer runctl.Recover()
-		res := game.MonitorPercentage(ctx, monitorInterval, attackDuration,
+		res := game.MonitorPercentage(ctx, monitorInterval, duration,
 			func() { m.endBattle(ctx) },
 			func() {
 				log.Print(text.LogMonitorCompleteEarly)

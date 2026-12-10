@@ -41,14 +41,19 @@ const (
 	UIMaxElixir = "Max Elixir:"
 	UIMaxDark   = "Max Dark Elixir:"
 
-	UIArmyHeading  = "Army"
-	UITroopCount   = "Troop Types:"
-	UITapsPerTroop = "Taps per Troop:"
-	UISiege        = "Use Siege Machine"
-	UIHeroCount    = "Hero Count:"
-	UIWallEnable   = "Enable Wall Upgrades (when storage full)"
-	UIWallCost     = "Target Wall Cost:"
-	UIStorageHint  = "Check a box to make the bot stop at that value. Unchecked storages are ignored."
+	UIArmyHeading   = "Army"
+	UITroopCount    = "Troop Types:"
+	UITapsPerTroop  = "Taps per Troop:"
+	UISiege         = "Use Siege Machine"
+	UIHeroCount     = "Hero Count:"
+	UIWallEnable    = "Enable Wall Upgrades (when storage full)"
+	UIWallCost      = "Target Wall Cost:"
+	UIAttackLength  = "Attack Length:"
+	UIAttackMinutes = "min"
+	UIAttackSeconds = "sec"
+	UIAttackHint    = "How long the bot stays in a battle before it returns home. 3:30 at most."
+
+	UIStorageHint = "Check a box to make the bot stop at that value. Unchecked storages are ignored."
 )
 
 var UIHeroOptions = []string{"0", "1", "2", "3", "4"}

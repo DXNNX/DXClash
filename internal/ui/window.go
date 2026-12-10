@@ -29,6 +29,7 @@ const (
 
 	wallCostWidth = 140
 	tapsWidth     = 70
+	timeWidth     = 56
 
 	bottomPadHeight = 24
 	fieldHeight     = 36
@@ -73,6 +74,7 @@ type window struct {
 	siege                       *widget.Check
 	wallEnabled                 *widget.Check
 	wallCost, troopTaps         *widget.Entry
+	attackMin, attackSec        *widget.Entry
 
 	botControls []fyne.Disableable
 	loading     bool

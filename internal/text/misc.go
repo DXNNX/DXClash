@@ -7,6 +7,10 @@ const (
 	DefaultWallTargetCost = "1500000"
 
 	DefaultTapsPerTroop = 19
+
+	// Attack length the bot waits out before it heads home.
+	DefaultAttackMinutes = 3
+	DefaultAttackSeconds = 5
 )
 
 const ThousandsSeparator = ","

@@ -28,6 +28,8 @@ type Settings struct {
 	UseSiegeMachine     bool   `json:"use_siege_machine"`
 	WallUpgradesEnabled bool   `json:"wall_upgrades_enabled"`
 	WallTargetCost      string `json:"wall_target_cost"`
+	AttackMinutes       int    `json:"attack_minutes"`
+	AttackSeconds       int    `json:"attack_seconds"`
 }
 
 func Defaults() Settings {
@@ -37,6 +39,7 @@ func Defaults() Settings {
 		UseMaxGold: true, UseMaxElixir: true, UseMaxDarkElixir: true,
 		WallTargetCost: text.DefaultWallTargetCost,
 		TroopCount:     1, UseSiegeMachine: true, TapsPerTroop: text.DefaultTapsPerTroop,
+		AttackMinutes: text.DefaultAttackMinutes, AttackSeconds: text.DefaultAttackSeconds,
 	}
 }
 

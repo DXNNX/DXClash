@@ -5,10 +5,12 @@ package bot
 import "image"
 
 const (
-	attackDuration = 185.0
-	loopStartPause = 2.0
-	afterMenuPause = 5.0
-	skipWait       = 4.0
+	// Fallbacks: the real length comes from the Attack tab.
+	defaultAttackDuration = 185.0
+	maxAttackDuration     = 210.0
+	loopStartPause        = 2.0
+	afterMenuPause        = 5.0
+	skipWait              = 4.0
 
 	baseRetryDelay     = 0.7
 	maxLoadRetries     = 6

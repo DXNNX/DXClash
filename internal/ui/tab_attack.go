@@ -25,6 +25,8 @@ func (w *window) attackTab() fyne.CanvasObject {
 	w.siege = widget.NewCheck(text.UISiege, onCheck)
 	w.troopTaps = newCommaEntry(save)
 
+	w.attackMin, w.attackSec = newCommaEntry(save), newCommaEntry(save)
+
 	w.heroes = widget.NewRadioGroup(text.UIHeroOptions, func(string) { w.saveSettings() })
 	w.heroes.Horizontal = true
 	w.heroes.Required = true
@@ -39,11 +41,11 @@ func (w *window) attackTab() fyne.CanvasObject {
 		w.minGold, w.minElixir, w.minDark,
 		w.maxGold, w.maxElixir, w.maxDark,
 		w.useGold, w.useElixir, w.useDark,
-		w.troops, w.siege, w.troopTaps, w.heroes, w.wallEnabled, w.wallCost)
+		w.troops, w.siege, w.troopTaps, w.heroes, w.wallEnabled, w.wallCost,
+		w.attackMin, w.attackSec)
 
-	hint := widget.NewLabelWithStyle(text.UIStorageHint,
-		fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
-	hint.Wrapping = fyne.TextWrapWord
+	hint := centeredHint(text.UIStorageHint)
+	timeHint := centeredHint(text.UIAttackHint)
 
 	return container.NewVScroll(container.NewVBox(
 		centered(bold(text.UILootHeading)), w.lootGrid(),
@@ -54,6 +56,14 @@ func (w *window) attackTab() fyne.CanvasObject {
 			sized(w.troopTaps, tapsWidth, fieldHeight),
 		),
 		container.NewHBox(bold(text.UIHeroCount), w.heroes),
+		container.NewHBox(
+			bold(text.UIAttackLength),
+			sized(w.attackMin, timeWidth, fieldHeight),
+			widget.NewLabel(text.UIAttackMinutes),
+			sized(w.attackSec, timeWidth, fieldHeight),
+			widget.NewLabel(text.UIAttackSeconds),
+		),
+		timeHint,
 		centered(bold(text.UIStorageHeading)), w.storageGrid(), hint,
 		centered(bold(text.UIWallHeading)), w.wallEnabled,
 		container.NewHBox(
@@ -62,6 +72,12 @@ func (w *window) attackTab() fyne.CanvasObject {
 		),
 		bottomPad(),
 	))
+}
+
+func centeredHint(s string) fyne.CanvasObject {
+	l := widget.NewLabelWithStyle(s, fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
+	l.Wrapping = fyne.TextWrapWord
+	return l
 }
 
 func bottomPad() fyne.CanvasObject {

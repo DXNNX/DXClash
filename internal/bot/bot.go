@@ -28,6 +28,14 @@ type Config struct {
 	UseSiegeMachine                   bool
 	MinGold, MinElixir, MinDarkElixir int
 	MaxGold, MaxElixir, MaxDarkElixir int
+	AttackDuration                    float64
+}
+
+func (c Config) attackDuration() float64 {
+	if c.AttackDuration <= 0 {
+		return defaultAttackDuration
+	}
+	return min(c.AttackDuration, maxAttackDuration)
 }
 
 func Run(ctx context.Context, cfg Config) error {
@@ -106,7 +114,7 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 	runAttack(ctx, cfg)
 	*attacks++
 
-	skipped, closed := waitForAttack(ctx)
+	skipped, closed := waitForAttack(ctx, cfg)
 	if closed {
 		return true, nil
 	}
@@ -130,8 +138,8 @@ func openAttackScreen(ctx context.Context) {
 	runctl.Sleep(ctx, afterMenuPause)
 }
 
-func waitForAttack(ctx context.Context) (skipped, closed bool) {
-	mon := startMonitor(ctx)
+func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
+	mon := startMonitor(ctx, cfg.attackDuration())
 	defer mon.stop()
 
 	log.Print(text.LogBotAttackWait)
@@ -139,7 +147,7 @@ func waitForAttack(ctx context.Context) (skipped, closed bool) {
 	lastLook := time.Now()
 	for {
 		elapsed := time.Since(start).Seconds()
-		if elapsed >= attackDuration {
+		if elapsed >= cfg.attackDuration() {
 			return mon.shouldSkip.Load(), false
 		}
 		if time.Since(lastLook).Seconds() >= returnHomePoll {
