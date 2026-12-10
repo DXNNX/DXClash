@@ -6,12 +6,15 @@ const (
 	DlgTitleConnectFailed = "Connection Failed"
 	DlgTitleBotRunning    = "Bot Already Running"
 	DlgTitleCooldown      = "Reconnect Cooldown"
+	DlgTitleRestore       = "Restore Defaults"
 	DlgTitleBotStopped    = "Bot Stopped"
 )
 
 const (
 	DlgBotRunning = "The bot is already running."
 	DlgCooldown   = "Please wait a few seconds before trying to reconnect to the emulator again."
+	DlgRestore    = "Put every setting on this tab back to what a fresh install ships with?\n\n" +
+		"Your loot minimums, army and wall settings are replaced."
 	DlgBotStopped = "The bot has been completely stopped and reset. Ready to start again."
 )
 

@@ -8,6 +8,7 @@ import (
 
 	"fyne.io/fyne/v2/widget"
 
+	"dxclash/internal/adb"
 	"dxclash/internal/bot"
 	"dxclash/internal/settings"
 	"dxclash/internal/status"
@@ -74,9 +75,11 @@ func (w *window) saveSettings() {
 		AttackMinutes:       mins,
 		AttackSeconds:       secs,
 	}
+	s.FirstAttackDone = settings.Load().FirstAttackDone
 	if err := settings.Save(s); err != nil {
 		log.Printf(text.LogUISettingsSaveFail, err)
 	}
+	w.refreshSetup(adb.Default.IsConnected())
 }
 
 func (w *window) heroCount() int {

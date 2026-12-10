@@ -6,6 +6,10 @@ const (
 	DefaultAmount         = "0"
 	DefaultWallTargetCost = "1500000"
 
+	// What a fresh install hunts for until the user says otherwise.
+	DefaultMinGold   = "500000"
+	DefaultMinElixir = "500000"
+
 	DefaultTapsPerTroop = 19
 
 	// Attack length the bot waits out before it heads home.

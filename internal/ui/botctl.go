@@ -33,14 +33,14 @@ func (w *window) startBot() {
 	emuType := emulatorIDs[w.emu.Selected]
 	cfg := w.botConfig()
 	w.startBtn.Disable()
-	w.statusLabel.SetText(fmt.Sprintf(text.UIConnectingTo, emuType))
+	w.setStatus(fmt.Sprintf(text.UIConnectingTo, emuType))
 
 	go func() {
 		ok := adb.Default.ConnectToEmulator(emuType) || adb.Default.EnsureDevice(true) != ""
 		fyne.Do(func() {
 			if !ok {
 				w.startBtn.Enable()
-				w.statusLabel.SetText(text.UIIdleText)
+				w.setStatus(text.UIIdleText)
 				dialog.ShowError(fmt.Errorf(text.DlgCannotStart, emuType, emuType), w.win)
 				return
 			}
@@ -53,7 +53,7 @@ func (w *window) startBot() {
 func (w *window) launch(cfg bot.Config) {
 	status.Clear()
 	w.resetCounters()
-	w.statusLabel.SetText(text.UIBotRunning)
+	w.setStatus(text.UIBotRunning)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	w.botCancel = cancel
@@ -68,7 +68,7 @@ func (w *window) launch(cfg bot.Config) {
 			w.botCancel = nil
 			w.setBotControls(true)
 			if err != nil {
-				w.statusLabel.SetText(fmt.Sprintf(text.UIBotStoppedErr, err))
+				w.setStatus(fmt.Sprintf(text.UIBotStoppedErr, err))
 			}
 		})
 	}()
@@ -87,7 +87,7 @@ func (w *window) stopBot() {
 	status.Clear()
 	w.setBotControls(true)
 	w.resetCounters()
-	w.statusLabel.SetText(text.UIBotStopped)
+	w.setStatus(text.UIBotStopped)
 	dialog.ShowInformation(text.DlgTitleBotStopped, text.DlgBotStopped, w.win)
 }
 

@@ -52,19 +52,19 @@ func (w *window) showLifecycle(data status.Data) bool {
 	}()
 	switch data.String(text.KeyStatus) {
 	case text.StatusMaxStorage:
-		w.statusLabel.SetText(text.UIStatusMaxStorage)
+		w.setStatus(text.UIStatusMaxStorage)
 		w.attacksLabel.SetText(text.UIAttacksMaxStorage)
 	case text.StatusCoCClosed:
-		w.statusLabel.SetText(text.UIStatusCoCClosed)
+		w.setStatus(text.UIStatusCoCClosed)
 	case text.StatusWallProgress:
-		w.statusLabel.SetText(fmt.Sprintf(text.UIStatusWallProgress, data.Any(text.KeyCurrentUpgrade)))
+		w.setStatus(fmt.Sprintf(text.UIStatusWallProgress, data.Any(text.KeyCurrentUpgrade)))
 		w.wallLabel.SetText(fmtWallUpgrades(data.Int(text.KeyTotalWallUpgrades)))
 	case text.StatusWallDone:
-		w.statusLabel.SetText(fmt.Sprintf(text.UIStatusWallDone, data.Int(text.KeyWallThisSession)))
+		w.setStatus(fmt.Sprintf(text.UIStatusWallDone, data.Int(text.KeyWallThisSession)))
 		w.attacksLabel.SetText(fmtAttacks(data.Int(text.KeyAttacks)))
 		w.wallLabel.SetText(fmtWallUpgrades(data.Int(text.KeyTotalWallUpgrades)))
 	case text.StatusErrorRecover:
-		w.statusLabel.SetText(text.UIStatusRecovering)
+		w.setStatus(text.UIStatusRecovering)
 		w.attacksLabel.SetText(fmt.Sprintf(text.UIAttacksRecovering, data.Int(text.KeyAttacks)))
 	default:
 		shown = false
@@ -86,6 +86,7 @@ func (w *window) showBase(data status.Data) {
 	w.showVerdict(data.Bool(text.KeySkipped))
 	w.showBaseRow(true)
 	w.attacksLabel.SetText(fmtAttacks(data.Int(text.KeyAttacks)))
+	w.retireSetup(data.Int(text.KeyAttacks))
 	w.showSession(sessionTotals{
 		gold:   data.Int(text.KeySessionGold),
 		elixir: data.Int(text.KeySessionElixir),
@@ -94,6 +95,13 @@ func (w *window) showBase(data status.Data) {
 	if w.wallEnabled.Checked {
 		w.wallLabel.SetText(fmtWallUpgrades(status.WallCounter()))
 	}
+}
+
+// setStatus writes the live status line and brings it back if the first-run
+// checklist is standing in for it.
+func (w *window) setStatus(s string) {
+	w.statusLabel.SetText(s)
+	w.statusLabel.Show()
 }
 
 func amount(n int) string { return formatThousands(strconv.Itoa(n)) }

@@ -12,10 +12,12 @@ import (
 )
 
 func (w *window) mainTab() fyne.CanvasObject {
+	base := w.currentBaseBlock()
 	return container.NewVBox(
 		w.connectionBlock(),
 		widget.NewSeparator(),
-		w.currentBaseBlock(),
+		w.setupBlock(),
+		base,
 		widget.NewSeparator(),
 		w.sessionBlock(),
 	)

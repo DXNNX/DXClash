@@ -30,17 +30,29 @@ type Settings struct {
 	WallTargetCost      string `json:"wall_target_cost"`
 	AttackMinutes       int    `json:"attack_minutes"`
 	AttackSeconds       int    `json:"attack_seconds"`
+	FirstAttackDone     bool   `json:"first_attack_done"`
 }
 
+// Defaults are what a fresh install runs on: loot minimums a dead-base farm
+// would use, and the storage ceilings left off. A new user can press Start
+// before touching anything, instead of meeting the "not set" dialog.
 func Defaults() Settings {
 	return Settings{
-		MinGold: text.DefaultAmount, MinElixir: text.DefaultAmount, MinDarkElixir: text.DefaultAmount,
-		MaxGold: text.DefaultAmount, MaxElixir: text.DefaultAmount, MaxDarkElixir: text.DefaultAmount,
-		UseMaxGold: true, UseMaxElixir: true, UseMaxDarkElixir: true,
+		MinGold: text.DefaultMinGold, MinElixir: text.DefaultMinElixir,
+		MinDarkElixir: text.DefaultAmount,
+		MaxGold:       text.DefaultAmount, MaxElixir: text.DefaultAmount,
+		MaxDarkElixir:  text.DefaultAmount,
 		WallTargetCost: text.DefaultWallTargetCost,
 		TroopCount:     1, UseSiegeMachine: true, TapsPerTroop: text.DefaultTapsPerTroop,
 		AttackMinutes: text.DefaultAttackMinutes, AttackSeconds: text.DefaultAttackSeconds,
 	}
+}
+
+// Configured reports whether the user has ever saved their own settings.
+// Until they have, the window is showing defaults nobody chose.
+func Configured() bool {
+	_, err := os.Stat(paths.SettingsFile())
+	return err == nil
 }
 
 func Load() Settings {

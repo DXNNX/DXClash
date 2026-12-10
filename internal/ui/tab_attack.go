@@ -5,11 +5,13 @@ package ui
 import (
 	"fmt"
 	"image/color"
+	"log"
 	"strconv"
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/dialog"
 	"fyne.io/fyne/v2/widget"
 
 	"dxclash/internal/settings"
@@ -43,12 +45,14 @@ func (w *window) attackTab() fyne.CanvasObject {
 	})
 	w.wallCost = newCommaEntry(save)
 
+	w.restoreBtn = widget.NewButton(text.UISetupRestore, w.confirmRestoreDefaults)
+
 	w.botControls = append(w.botControls,
 		w.minGold, w.minElixir, w.minDark,
 		w.maxGold, w.maxElixir, w.maxDark,
 		w.useGold, w.useElixir, w.useDark,
 		w.troops, w.siege, w.troopTaps, w.heroes, w.wallEnabled, w.wallCost,
-		w.attackMin, w.attackSec)
+		w.attackMin, w.attackSec, w.restoreBtn)
 
 	hint := centeredHint(text.UIStorageHint)
 
@@ -75,6 +79,8 @@ func (w *window) attackTab() fyne.CanvasObject {
 			w.wallEnabled,
 			row(text.UIWallCost, sized(w.wallCost, wallCostWidth, fieldHeight)),
 		),
+		spacer(sectionGap),
+		centered(w.restoreBtn),
 		bottomPad(),
 	)))
 }
@@ -102,6 +108,30 @@ func spacer(h float32) fyne.CanvasObject {
 	r := canvas.NewRectangle(color.Transparent)
 	r.SetMinSize(fyne.NewSize(0, h))
 	return r
+}
+
+// confirmRestoreDefaults asks first: every field on the tab is about to go
+// back to what a fresh install ships with, and the tab autosaves, so there
+// is nothing to undo afterwards.
+func (w *window) confirmRestoreDefaults() {
+	dialog.ShowConfirm(text.DlgTitleRestore, text.DlgRestore, func(ok bool) {
+		if ok {
+			w.restoreDefaults()
+		}
+	}, w.win)
+}
+
+// restoreDefaults puts a fresh install's settings back, keeping only the
+// record of the first attack: the checklist is about the install, not about
+// the thresholds being restored.
+func (w *window) restoreDefaults() {
+	fresh := settings.Defaults()
+	fresh.FirstAttackDone = settings.Load().FirstAttackDone
+	if err := settings.Save(fresh); err != nil {
+		log.Printf(text.LogUISettingsSaveFail, err)
+		return
+	}
+	w.loadSettings()
 }
 
 func centeredHint(s string) *widget.Label {
