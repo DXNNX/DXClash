@@ -51,7 +51,7 @@ const (
 	UIAttackLength  = "Attack Length:"
 	UIAttackMinutes = "min"
 	UIAttackSeconds = "sec"
-	UIAttackHint    = "How long the bot stays in a battle before it returns home. 3:30 at most."
+	UIAttackHint    = "Each attack waits %d:%02d: the battle, then the end screen. %d:%02d at most."
 
 	UIStorageHint = "Check a box to make the bot stop at that value. Unchecked storages are ignored."
 )

@@ -32,3 +32,26 @@ func TestDigitsBeforeCursor(t *testing.T) {
 		t.Fatalf("digitsBeforeCursor = %d, want 4", got)
 	}
 }
+
+func TestBoundDigits(t *testing.T) {
+	cases := []struct {
+		raw   string
+		limit int
+		want  string
+	}{
+		{"", 59, ""},
+		{"5", 59, "5"},
+		{"99", 59, "59"},
+		{"1,000", 3, "3"},
+		{"4", 3, "3"},
+		{"05", 59, "5"},
+		{"abc", 59, ""},
+		{"2x", 3, "2"},
+		{"99999999999999999999", 59, "59"},
+	}
+	for _, c := range cases {
+		if got := boundDigits(c.raw, c.limit); got != c.want {
+			t.Errorf("boundDigits(%q, %d) = %q, want %q", c.raw, c.limit, got, c.want)
+		}
+	}
+}

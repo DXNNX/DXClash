@@ -31,11 +31,14 @@ type Config struct {
 	AttackDuration                    float64
 }
 
+// attackDuration is the battle length the Attack tab set, in seconds. A
+// settings file edited by hand cannot stretch an attack past the ceiling,
+// and a missing value falls back to the default rather than to zero.
 func (c Config) attackDuration() float64 {
 	if c.AttackDuration <= 0 {
-		return defaultAttackDuration
+		return float64(settings.DefaultAttackDuration())
 	}
-	return min(c.AttackDuration, maxAttackDuration)
+	return min(c.AttackDuration, float64(settings.MaxAttackDuration))
 }
 
 func Run(ctx context.Context, cfg Config) error {

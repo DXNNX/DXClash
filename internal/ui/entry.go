@@ -74,3 +74,36 @@ func cursorAfterDigits(formatted string, n int) int {
 	}
 	return pos
 }
+
+// newBoundedEntry holds a small number: digits only, never above the limit
+// maxOf reports when the key lands. The field corrects itself as the user
+// types, so what the window shows is what the bot will run.
+func newBoundedEntry(maxOf func() int, onChange func()) *widget.Entry {
+	e := widget.NewEntry()
+	e.OnChanged = func(raw string) {
+		bounded := boundDigits(raw, maxOf())
+		if bounded == raw {
+			if onChange != nil {
+				onChange()
+			}
+			return
+		}
+		before := digitsBeforeCursor(raw, e.CursorColumn)
+		e.SetText(bounded)
+		e.CursorColumn = cursorAfterDigits(bounded, before)
+		e.Refresh()
+	}
+	return e
+}
+
+func boundDigits(raw string, limit int) string {
+	digits := onlyDigits(raw)
+	if len(digits) == 0 {
+		return ""
+	}
+	n, err := strconv.Atoi(string(digits))
+	if err != nil {
+		return strconv.Itoa(limit)
+	}
+	return strconv.Itoa(min(n, limit))
+}

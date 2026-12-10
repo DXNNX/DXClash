@@ -75,6 +75,7 @@ type window struct {
 	wallEnabled                 *widget.Check
 	wallCost, troopTaps         *widget.Entry
 	attackMin, attackSec        *widget.Entry
+	attackHint                  *widget.Label
 
 	botControls []fyne.Disableable
 	loading     bool

@@ -48,6 +48,15 @@ func Load() Settings {
 	if b, err := os.ReadFile(paths.SettingsFile()); err == nil {
 		_ = json.Unmarshal(b, &s)
 	}
+	return s.Normalized()
+}
+
+// Normalized pulls a hand-edited or older settings file back inside the
+// bounds the UI enforces, so the bot never reads a value the window could
+// not have produced.
+func (s Settings) Normalized() Settings {
+	mins, secs := SplitAttackTime(AttackSeconds(s.AttackMinutes, s.AttackSeconds))
+	s.AttackMinutes, s.AttackSeconds = mins, secs
 	return s
 }
 
@@ -76,3 +85,43 @@ func DigitsOnly(v, def string) string {
 	}
 	return b.String()
 }
+
+// The battle itself runs 3 minutes; the extra half minute covers the end
+// screen the bot taps through before it heads home. Both the Attack tab and
+// the bot read these, so the ceiling has one home.
+const (
+	SecondsPerMinute  = 60
+	MaxAttackMinutes  = 3
+	MaxAttackSeconds  = 59
+	MaxAttackDuration = 210
+)
+
+// DefaultAttackDuration is what an empty pair of fields means, in seconds.
+func DefaultAttackDuration() int {
+	return text.DefaultAttackMinutes*SecondsPerMinute + text.DefaultAttackSeconds
+}
+
+// AttackSeconds folds a minutes and seconds pair into seconds, inside the
+// cap. A pair that adds up to nothing reads as the default, so an attack is
+// never cut to zero.
+func AttackSeconds(mins, secs int) int {
+	total := clamp(mins, 0, MaxAttackMinutes)*SecondsPerMinute + clamp(secs, 0, MaxAttackSeconds)
+	if total <= 0 {
+		return DefaultAttackDuration()
+	}
+	return min(total, MaxAttackDuration)
+}
+
+// SplitAttackTime is AttackSeconds read back as the two fields hold it.
+func SplitAttackTime(total int) (mins, secs int) {
+	return total / SecondsPerMinute, total % SecondsPerMinute
+}
+
+// MaxSecondsFor is what the seconds field accepts at the given minute, so
+// 3 minutes leaves room for 30 seconds and no more.
+func MaxSecondsFor(mins int) int {
+	left := MaxAttackDuration - clamp(mins, 0, MaxAttackMinutes)*SecondsPerMinute
+	return clamp(left, 0, MaxAttackSeconds)
+}
+
+func clamp(n, lo, hi int) int { return min(max(n, lo), hi) }

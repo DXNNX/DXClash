@@ -3,10 +3,14 @@
 package ui
 
 import (
+	"fmt"
+	"strconv"
+
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 
+	"dxclash/internal/settings"
 	"dxclash/internal/text"
 )
 
@@ -25,7 +29,7 @@ func (w *window) attackTab() fyne.CanvasObject {
 	w.siege = widget.NewCheck(text.UISiege, onCheck)
 	w.troopTaps = newCommaEntry(save)
 
-	w.attackMin, w.attackSec = newCommaEntry(save), newCommaEntry(save)
+	w.buildAttackTimeFields()
 
 	w.heroes = widget.NewRadioGroup(text.UIHeroOptions, func(string) { w.saveSettings() })
 	w.heroes.Horizontal = true
@@ -45,7 +49,6 @@ func (w *window) attackTab() fyne.CanvasObject {
 		w.attackMin, w.attackSec)
 
 	hint := centeredHint(text.UIStorageHint)
-	timeHint := centeredHint(text.UIAttackHint)
 
 	return container.NewVScroll(container.NewVBox(
 		centered(bold(text.UILootHeading)), w.lootGrid(),
@@ -63,7 +66,7 @@ func (w *window) attackTab() fyne.CanvasObject {
 			sized(w.attackSec, timeWidth, fieldHeight),
 			widget.NewLabel(text.UIAttackSeconds),
 		),
-		timeHint,
+		w.attackHint,
 		centered(bold(text.UIStorageHeading)), w.storageGrid(), hint,
 		centered(bold(text.UIWallHeading)), w.wallEnabled,
 		container.NewHBox(
@@ -74,10 +77,45 @@ func (w *window) attackTab() fyne.CanvasObject {
 	))
 }
 
-func centeredHint(s string) fyne.CanvasObject {
+func centeredHint(s string) *widget.Label {
 	l := widget.NewLabelWithStyle(s, fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
 	l.Wrapping = fyne.TextWrapWord
 	return l
+}
+
+// buildAttackTimeFields wires the minutes and seconds pair. The seconds
+// limit follows the minutes, so the two fields can never add up to a length
+// the bot would quietly shorten.
+func (w *window) buildAttackTimeFields() {
+	w.attackMin = newBoundedEntry(
+		func() int { return settings.MaxAttackMinutes }, w.onAttackTimeChange)
+	w.attackSec = newBoundedEntry(
+		func() int { return settings.MaxSecondsFor(w.attackMinutes()) }, w.onAttackTimeChange)
+	w.attackMin.PlaceHolder = strconv.Itoa(text.DefaultAttackMinutes)
+	w.attackSec.PlaceHolder = strconv.Itoa(text.DefaultAttackSeconds)
+	w.attackHint = centeredHint("")
+	w.attackHint.SetText(w.attackHintText())
+}
+
+// onAttackTimeChange keeps the pair inside the cap: raising the minutes
+// trims the seconds rather than letting the two fields add up to a length
+// the bot would silently shorten. The hint then states what will run.
+func (w *window) onAttackTimeChange() {
+	mins, secs := w.attackMinutes(), w.attackSeconds()
+	if limit := settings.MaxSecondsFor(mins); secs > limit {
+		w.attackSec.SetText(strconv.Itoa(limit))
+		return
+	}
+	if w.attackHint != nil {
+		w.attackHint.SetText(w.attackHintText())
+	}
+	w.saveSettings()
+}
+
+func (w *window) attackHintText() string {
+	mins, secs := settings.SplitAttackTime(int(w.attackDuration()))
+	maxMins, maxSecs := settings.SplitAttackTime(settings.MaxAttackDuration)
+	return fmt.Sprintf(text.UIAttackHint, mins, secs, maxMins, maxSecs)
 }
 
 func bottomPad() fyne.CanvasObject {

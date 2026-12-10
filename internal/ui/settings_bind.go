@@ -17,12 +17,6 @@ import (
 const (
 	maxHeroes = 4
 	maxTroops = 3
-
-	// A battle runs 3 minutes; 3:30 covers it with the end screen.
-	maxAttackMinutes  = 3
-	maxAttackSeconds  = 59
-	secondsPerMinute  = 60
-	maxAttackDuration = 210
 )
 
 func (w *window) loadSettings() {
@@ -44,9 +38,10 @@ func (w *window) loadSettings() {
 	w.troopTaps.SetText(strconv.Itoa(max(s.TapsPerTroop, 1)))
 	w.wallEnabled.SetChecked(s.WallUpgradesEnabled)
 	w.wallCost.SetText(s.WallTargetCost)
-	mins, secs := splitDuration(attackSeconds(s.AttackMinutes, s.AttackSeconds))
+	mins, secs := settings.SplitAttackTime(settings.AttackSeconds(s.AttackMinutes, s.AttackSeconds))
 	w.attackMin.SetText(strconv.Itoa(mins))
 	w.attackSec.SetText(strconv.Itoa(secs))
+	w.attackHint.SetText(w.attackHintText())
 
 	status.ResetWallCounter()
 	w.toggleWallCounter()
@@ -59,7 +54,7 @@ func (w *window) saveSettings() {
 	digits := func(e *widget.Entry, def string) string {
 		return settings.DigitsOnly(e.Text, def)
 	}
-	mins, secs := splitDuration(int(w.attackDuration()))
+	mins, secs := settings.SplitAttackTime(int(w.attackDuration()))
 	s := settings.Settings{
 		MinGold:             digits(w.minGold, text.DefaultAmount),
 		MinElixir:           digits(w.minElixir, text.DefaultAmount),
@@ -99,32 +94,22 @@ func (w *window) tapsPerTroop() int {
 	return max(n, 0)
 }
 
-func clamp(n, lo, hi int) int { return min(max(n, lo), hi) }
-
 func (w *window) entryNumber(e *widget.Entry, hi int) int {
 	n, _ := strconv.Atoi(settings.DigitsOnly(e.Text, "0"))
-	return clamp(n, 0, hi)
+	return min(max(n, 0), hi)
 }
 
-// attackSeconds reads empty fields as the default, so an attack is never
-// cut to zero.
-func attackSeconds(mins, secs int) int {
-	total := clamp(mins, 0, maxAttackMinutes)*secondsPerMinute + clamp(secs, 0, maxAttackSeconds)
-	if total <= 0 {
-		return text.DefaultAttackMinutes*secondsPerMinute + text.DefaultAttackSeconds
-	}
-	return min(total, maxAttackDuration)
+func (w *window) attackMinutes() int {
+	return w.entryNumber(w.attackMin, settings.MaxAttackMinutes)
 }
 
-func splitDuration(secs int) (mins, rem int) {
-	return secs / secondsPerMinute, secs % secondsPerMinute
+func (w *window) attackSeconds() int {
+	return w.entryNumber(w.attackSec, settings.MaxAttackSeconds)
 }
 
+// attackDuration is what the two fields add up to, in seconds.
 func (w *window) attackDuration() float64 {
-	return float64(attackSeconds(
-		w.entryNumber(w.attackMin, maxAttackMinutes),
-		w.entryNumber(w.attackSec, maxAttackSeconds),
-	))
+	return float64(settings.AttackSeconds(w.attackMinutes(), w.attackSeconds()))
 }
 
 func (w *window) botConfig() bot.Config {
