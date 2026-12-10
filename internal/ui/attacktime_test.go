@@ -68,16 +68,3 @@ func TestAttackHintFollowsTheFields(t *testing.T) {
 		t.Fatalf("hint = %q, want it to state 1:07", w.attackHint.Text)
 	}
 }
-
-func TestSetupStepTicks(t *testing.T) {
-	test.NewApp()
-	w := &window{}
-	step := w.setupRow("connect the emulator")
-	if step.done {
-		t.Fatal("a step starts done")
-	}
-	step.set(true)
-	if !step.done {
-		t.Fatal("a step stays pending after it is satisfied")
-	}
-}

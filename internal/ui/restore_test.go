@@ -20,14 +20,13 @@ func isolate(t *testing.T) {
 	t.Setenv("HOME", dir)
 }
 
-func TestRestoreDefaultsResetsFieldsAndKeepsFirstRun(t *testing.T) {
+func TestRestoreDefaultsResetsFields(t *testing.T) {
 	isolate(t)
 	test.NewApp()
 
 	mine := settings.Defaults()
 	mine.MinGold = "7777777"
 	mine.TapsPerTroop = 42
-	mine.FirstAttackDone = true
 	if err := settings.Save(mine); err != nil {
 		t.Fatalf("save: %v", err)
 	}
@@ -47,9 +46,6 @@ func TestRestoreDefaultsResetsFieldsAndKeepsFirstRun(t *testing.T) {
 	got := settings.Load()
 	if got.TapsPerTroop != settings.Defaults().TapsPerTroop {
 		t.Errorf("taps after restore = %d, want default", got.TapsPerTroop)
-	}
-	if !got.FirstAttackDone {
-		t.Error("restore forgot the first attack and would show the checklist again")
 	}
 }
 

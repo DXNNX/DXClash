@@ -126,13 +126,9 @@ func (w *window) confirmRestoreDefaults() {
 	d.Show()
 }
 
-// restoreDefaults puts a fresh install's settings back, keeping only the
-// record of the first attack: the checklist is about the install, not about
-// the thresholds being restored.
+// restoreDefaults puts a fresh install's settings back.
 func (w *window) restoreDefaults() {
-	fresh := settings.Defaults()
-	fresh.FirstAttackDone = settings.Load().FirstAttackDone
-	if err := settings.Save(fresh); err != nil {
+	if err := settings.Save(settings.Defaults()); err != nil {
 		log.Printf(text.LogUISettingsSaveFail, err)
 		return
 	}
@@ -180,9 +176,7 @@ func (w *window) attackHintText() string {
 	return fmt.Sprintf(text.UIAttackHint, mins, secs, maxMins, maxSecs)
 }
 
-func bottomPad() fyne.CanvasObject {
-	return sized(widget.NewLabel(""), 0, bottomPadHeight)
-}
+func bottomPad() fyne.CanvasObject { return spacer(bottomPadHeight) }
 
 func (w *window) lootGrid() fyne.CanvasObject {
 	return container.NewGridWithColumns(lootColumns,

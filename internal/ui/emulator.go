@@ -34,7 +34,6 @@ func (w *window) refreshADBStatus(every time.Duration) {
 			} else {
 				w.showEmu(text.UINotConnected, false)
 			}
-			w.refreshSetup(connected)
 		})
 		if !w.sleepOrDone(every) {
 			return
@@ -59,7 +58,6 @@ func (w *window) onEmulatorChange() {
 		fyne.Do(func() {
 			if ok {
 				w.showEmu(fmt.Sprintf(text.UIConnectedTo, emuType, dev), true)
-				w.refreshSetup(true)
 				return
 			}
 			w.showEmu(fmt.Sprintf(text.UIConnectFailed, emuType), false)

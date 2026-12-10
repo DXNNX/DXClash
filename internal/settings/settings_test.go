@@ -63,9 +63,6 @@ func TestDefaultsStartRunnable(t *testing.T) {
 	if d.MinGold == "0" || d.MinElixir == "0" {
 		t.Errorf("fresh loot minimums are %s/%s, want hunting values", d.MinGold, d.MinElixir)
 	}
-	if d.FirstAttackDone {
-		t.Error("a fresh install claims an attack it never ran")
-	}
 	if got := AttackSeconds(d.AttackMinutes, d.AttackSeconds); got != DefaultAttackDuration() {
 		t.Errorf("default attack = %ds, want %ds", got, DefaultAttackDuration())
 	}

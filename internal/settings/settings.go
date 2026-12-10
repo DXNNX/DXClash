@@ -30,7 +30,6 @@ type Settings struct {
 	WallTargetCost      string `json:"wall_target_cost"`
 	AttackMinutes       int    `json:"attack_minutes"`
 	AttackSeconds       int    `json:"attack_seconds"`
-	FirstAttackDone     bool   `json:"first_attack_done"`
 }
 
 // Defaults are what a fresh install runs on: loot minimums a dead-base farm
@@ -46,13 +45,6 @@ func Defaults() Settings {
 		TroopCount:     1, UseSiegeMachine: true, TapsPerTroop: text.DefaultTapsPerTroop,
 		AttackMinutes: text.DefaultAttackMinutes, AttackSeconds: text.DefaultAttackSeconds,
 	}
-}
-
-// Configured reports whether the user has ever saved their own settings.
-// Until they have, the window is showing defaults nobody chose.
-func Configured() bool {
-	_, err := os.Stat(paths.SettingsFile())
-	return err == nil
 }
 
 func Load() Settings {

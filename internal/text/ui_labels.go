@@ -89,13 +89,7 @@ const (
 	AssetIconWalls      = "icons/walls.svg"
 )
 
-const (
-	UISetupHeading   = "Before your first attack"
-	UISetupConnect   = "1. Start your emulator at 1920x1080 with Clash of Clans open, then pick it above."
-	UISetupConfigure = "2. In Attack Settings, match Troop Types, Siege and Hero Count to the army you built."
-	UISetupStart     = "3. Press Start Bot. It searches for bases above your loot minimums and attacks them."
-	UISetupRestore   = "Restore Defaults"
-)
+const UISetupRestore = "Restore Defaults"
 
 const (
 	UICurrentBase = "Current base"

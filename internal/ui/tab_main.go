@@ -13,14 +13,16 @@ import (
 
 func (w *window) mainTab() fyne.CanvasObject {
 	base := w.currentBaseBlock()
-	return container.NewVBox(
+	// Scrolled, not clipped: the rows that appear during a run - the base
+	// loot, the session totals, the wall counter - can outgrow a window the
+	// user cannot resize.
+	return container.NewVScroll(container.NewVBox(
 		w.connectionBlock(),
 		widget.NewSeparator(),
-		w.setupBlock(),
 		base,
 		widget.NewSeparator(),
 		w.sessionBlock(),
-	)
+	))
 }
 
 func (w *window) connectionBlock() fyne.CanvasObject {

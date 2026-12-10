@@ -81,9 +81,6 @@ type window struct {
 	attackMin, attackSec        *widget.Entry
 	attackHint                  *widget.Label
 
-	setupRows                             *fyne.Container
-	stepConnect, stepConfigure, stepStart *stepRow
-
 	botControls []fyne.Disableable
 	loading     bool
 
@@ -111,9 +108,6 @@ func Run() {
 		container.NewTabItem(text.UITabInfo, w.infoTab()),
 	))
 	w.loadSettings()
-	if w.setupShowing() {
-		w.statusLabel.Hide()
-	}
 	status.Clear()
 	w.setBotControls(true)
 	w.win.SetCloseIntercept(func() {

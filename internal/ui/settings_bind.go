@@ -8,7 +8,6 @@ import (
 
 	"fyne.io/fyne/v2/widget"
 
-	"dxclash/internal/adb"
 	"dxclash/internal/bot"
 	"dxclash/internal/settings"
 	"dxclash/internal/status"
@@ -75,11 +74,9 @@ func (w *window) saveSettings() {
 		AttackMinutes:       mins,
 		AttackSeconds:       secs,
 	}
-	s.FirstAttackDone = settings.Load().FirstAttackDone
 	if err := settings.Save(s); err != nil {
 		log.Printf(text.LogUISettingsSaveFail, err)
 	}
-	w.refreshSetup(adb.Default.IsConnected())
 }
 
 func (w *window) heroCount() int {
@@ -97,17 +94,17 @@ func (w *window) tapsPerTroop() int {
 	return max(n, 0)
 }
 
-func (w *window) entryNumber(e *widget.Entry, hi int) int {
+func entryNumber(e *widget.Entry, hi int) int {
 	n, _ := strconv.Atoi(settings.DigitsOnly(e.Text, "0"))
 	return min(max(n, 0), hi)
 }
 
 func (w *window) attackMinutes() int {
-	return w.entryNumber(w.attackMin, settings.MaxAttackMinutes)
+	return entryNumber(w.attackMin, settings.MaxAttackMinutes)
 }
 
 func (w *window) attackSeconds() int {
-	return w.entryNumber(w.attackSec, settings.MaxAttackSeconds)
+	return entryNumber(w.attackSec, settings.MaxAttackSeconds)
 }
 
 // attackDuration is what the two fields add up to, in seconds.
