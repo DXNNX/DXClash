@@ -28,6 +28,13 @@ const (
 	buttonGreenMinG = 140
 	buttonGreenMaxG = 235
 	buttonGreenMaxB = 110
+
+	// The reward banner is a saturated red; the gate keeps the reader off
+	// every screen that has no banner on it.
+	pickRewardMinRed = 0.25
+	bannerRedMinR    = 110
+	bannerRedMaxGB   = 110
+	bannerRedRatio   = 2
 )
 
 var (

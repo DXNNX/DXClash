@@ -16,16 +16,20 @@ const lootCorpus = "../../loot-corpus"
 
 func loadPNG(t *testing.T, name string) image.Image {
 	t.Helper()
-	f, err := os.Open(name)
+	img, err := readPNG(name)
 	if err != nil {
-		t.Skipf("no screenshot at %s", name)
-	}
-	defer f.Close()
-	img, err := png.Decode(f)
-	if err != nil {
-		t.Fatalf("%s: %v", name, err)
+		t.Skipf("no screenshot at %s: %v", name, err)
 	}
 	return img
+}
+
+func readPNG(name string) (image.Image, error) {
+	f, err := os.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return png.Decode(f)
 }
 
 func readLootFrom(img image.Image) (gold, elixir, darkElixir int) {

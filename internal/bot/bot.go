@@ -121,6 +121,7 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 	if closed {
 		return true, nil
 	}
+	settleBattleEnd(ctx)
 	*session = session.Add(collectGained())
 	status.SetSessionLoot(session.Gold, session.Elixir, session.DarkElixir)
 	status.SaveAttack(gold, elixir, darkElixir, skipped, *attacks, "")
@@ -175,6 +176,23 @@ func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
 		}
 		runctl.Sleep(ctx, attackPollInterval)
 	}
+}
+
+// settleBattleEnd waits out whatever the game is showing over the finished
+// battle. The reward pick an event puts up covers the loot the bot is about
+// to read, and the Return Home button it is about to tap, so the extra
+// wait buys the screen time to resolve rather than tapping blind.
+func settleBattleEnd(ctx context.Context) {
+	showing, err := game.BattleEndingVisible()
+	if err != nil {
+		log.Printf(text.LogBotSettleLookFail, err)
+		return
+	}
+	if !showing {
+		return
+	}
+	log.Printf(text.LogBotSettleWait, battleSettlePause)
+	runctl.Sleep(ctx, battleSettlePause)
 }
 
 func collectGained() game.Loot {

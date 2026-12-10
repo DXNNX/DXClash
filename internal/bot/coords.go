@@ -15,7 +15,13 @@ const (
 	beforeHomePause    = 3.0
 	betweenHomeTaps    = 4.0
 	attackPollInterval = 1.0
-	returnHomePoll     = 10.0
+
+	// An event can hang a "Pick a Reward!" banner over the end of a battle,
+	// and the reward cards cover both the loot numbers and Return Home. The
+	// bot gives the screen this long whenever that banner or the Return Home
+	// button is up, before it reads anything off it.
+	battleSettlePause = 15.0
+	returnHomePoll    = 10.0
 
 	afterZoomPause = 1.0
 

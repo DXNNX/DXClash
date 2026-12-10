@@ -4,11 +4,8 @@ package game
 
 import (
 	"image"
-	"strings"
 
-	"dxclash/internal/ocr"
 	"dxclash/internal/text"
-	"dxclash/internal/vision"
 )
 
 func StarBonusVisible() (bool, error) {
@@ -35,11 +32,5 @@ func greenLabel(img image.Image, box image.Rectangle, word string) bool {
 	if greenShare(img, box) < returnHomeMinGreen {
 		return false
 	}
-	crop := vision.CropGray(img, box)
-	proc := vision.Invert(vision.Threshold(vision.ScaleCubic(crop, amountScale), buttonLabelThreshold))
-	line, err := ocr.Line(proc, text.WhitelistLetters)
-	if err != nil {
-		return false
-	}
-	return strings.Contains(strings.ToUpper(strings.TrimSpace(line)), word)
+	return labelReads(img, box, word)
 }
