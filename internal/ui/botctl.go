@@ -23,7 +23,8 @@ func (w *window) startBot() {
 		return
 	}
 	if time.Since(w.lastConnect) < reconnectCooldown {
-		dialog.ShowInformation(text.DlgTitleCooldown, text.DlgCooldown, w.win)
+		dialog.ShowInformation(text.DlgTitleCooldown,
+			fmt.Sprintf(text.DlgCooldown, int(reconnectCooldown.Seconds())), w.win)
 		return
 	}
 	if w.warnIfMaxNotSet() {

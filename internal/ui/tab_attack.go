@@ -114,11 +114,16 @@ func spacer(h float32) fyne.CanvasObject {
 // back to what a fresh install ships with, and the tab autosaves, so there
 // is nothing to undo afterwards.
 func (w *window) confirmRestoreDefaults() {
-	dialog.ShowConfirm(text.DlgTitleRestore, text.DlgRestore, func(ok bool) {
+	// Named buttons, not Yes/No: the dialog is read once and the choice has
+	// to be legible from the button alone.
+	d := dialog.NewConfirm(text.DlgTitleRestore, text.DlgRestore, func(ok bool) {
 		if ok {
 			w.restoreDefaults()
 		}
 	}, w.win)
+	d.SetConfirmText(text.DlgRestoreConfirm)
+	d.SetDismissText(text.DlgRestoreKeep)
+	d.Show()
 }
 
 // restoreDefaults puts a fresh install's settings back, keeping only the

@@ -12,28 +12,31 @@ const (
 
 const (
 	DlgBotRunning = "The bot is already running."
-	DlgCooldown   = "Please wait a few seconds before trying to reconnect to the emulator again."
+	DlgCooldown   = "Wait %d seconds before reconnecting to the emulator."
 	DlgRestore    = "Put every setting on this tab back to what a fresh install ships with?\n\n" +
-		"Your loot minimums, army and wall settings are replaced."
-	DlgBotStopped = "The bot has been completely stopped and reset. Ready to start again."
+		"Your loot minimums, army, battle length and wall settings are replaced."
+	DlgRestoreConfirm = "Restore Defaults"
+	DlgRestoreKeep    = "Keep My Settings"
+	DlgBotStopped     = "The bot stopped. This session's counters are cleared; your settings are kept."
 )
 
-const DlgConnectFailed = "Could not connect to %s. Please make sure:\n" +
-	"1. %s is running\n" +
-	"2. ADB debugging is enabled in the emulator\n" +
-	"3. Try the ADB troubleshooting steps (click the 'i' button)"
+const DlgConnectFailed = "Could not connect to %s. Check that:\n\n" +
+	"1. %s is running, with Clash of Clans open\n" +
+	"2. ADB debugging is enabled in the emulator's settings\n" +
+	"3. The emulator is set to 1920x1080\n\n" +
+	"The Info tab links to the troubleshooting steps."
 
-const DlgConnectFailedBlueStacks = "Could not connect to BlueStacks. Please try:\n\n" +
-	"1. Make sure BlueStacks is fully started (not just launcher)\n" +
-	"2. In BlueStacks, go to Settings > Advanced > Enable ADB debugging\n" +
-	"3. Restart BlueStacks after enabling ADB\n" +
-	"4. Try the ADB troubleshooting steps (click the 'i' button)\n" +
-	"5. Some BlueStacks versions need 'adb connect 127.0.0.1:5555' run manually"
+const DlgConnectFailedBlueStacks = "Could not connect to BlueStacks. Try this, in order:\n\n" +
+	"1. Let BlueStacks finish starting - the launcher alone is not enough\n" +
+	"2. In BlueStacks, turn on Settings > Advanced > Enable ADB debugging\n" +
+	"3. Restart BlueStacks after turning it on\n" +
+	"4. Some versions also need 'adb connect 127.0.0.1:5555' run by hand once\n\n" +
+	"The Info tab links to the troubleshooting steps."
 
-const DlgCannotStart = "Cannot start bot - no connection to %s.\n\nPlease ensure:\n" +
-	"1. %s is running\n" +
-	"2. Try clicking the emulator option again to reconnect\n" +
-	"3. Check ADB troubleshooting (click 'i' button)"
+const DlgCannotStart = "The bot cannot start: no connection to %s.\n\nCheck that:\n\n" +
+	"1. %s is running, with Clash of Clans open\n" +
+	"2. ADB debugging is enabled in the emulator's settings\n\n" +
+	"Then pick your emulator again above to reconnect."
 
 const LogADBMissingDLL = "[ADB] WARNING: adb.exe resolved to '%s' but adbwinapi.dll not found beside it. ADB calls may fail."
 
@@ -65,8 +68,7 @@ const (
 const (
 	DlgTitleMaxNotSet = "Storage Maximum Not Set"
 	DlgMaxNotSet      = "%s checked but left at 0.\n\n" +
-		"A storage set to 0 is ignored, so that limit does nothing. If every " +
-		"storage is left at 0, the bot never stops and wall upgrades never run.\n\n" +
+		"A limit of 0 never stops the bot, so the checkbox does nothing.\n\n" +
 		"Enter your storage capacity, or uncheck it to ignore that storage."
 	MaxNotSetSeparator = ", "
 )
