@@ -112,6 +112,18 @@ func MonitorPercentage(ctx context.Context, checkInterval, maxDuration float64, 
 			runctl.Sleep(ctx, checkInterval)
 			continue
 		}
+		// An event hands out reward picks during an attack - around 33%,
+		// again around 70%, and at 100% - and each one hangs a banner over
+		// the battle. Damage does not move while the player is meant to be
+		// choosing, so a reading taken across one would look like a stalled
+		// attack. Skip the comparison and take a fresh baseline afterwards.
+		if PickRewardIn(img) {
+			log.Printf(text.LogMonitorPickWait, checks)
+			baselineSet = false
+			runctl.Sleep(ctx, checkInterval)
+			continue
+		}
+
 		current := ReadPercentage(img, PercentageCropBox)
 
 		if current < 0 {

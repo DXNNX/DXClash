@@ -39,7 +39,17 @@ func startMonitor(parent context.Context, duration float64) *monitor {
 	return m
 }
 
+// endBattle gives up on an attack that is not progressing. It never does so
+// over a reward pick: the banner stalls the damage reading by itself, and
+// the game picks a reward on its own once the timer on it runs out.
 func (m *monitor) endBattle(ctx context.Context) {
+	if pick, err := game.PickRewardVisible(); err != nil {
+		log.Printf(text.LogMonitorPickLookFail, err)
+	} else if pick {
+		log.Printf(text.LogMonitorPickNoEnd, battleSettlePause)
+		runctl.Sleep(ctx, battleSettlePause)
+		return
+	}
 	log.Print(text.LogMonitorSkipCallback)
 	adb.Default.Tap(endBattleTap.X, endBattleTap.Y)
 	runctl.Sleep(ctx, endBattlePause)

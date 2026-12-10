@@ -42,9 +42,12 @@ const (
 )
 
 const (
-	ReasonAttackComplete = "Attack completed - percentage disappeared after high value"
-	ReasonNoProgress     = "No progress detected between checks (diff: %d%%)"
-	ReasonFullDuration   = "Full attack duration completed"
+	ReasonAttackComplete   = "Attack completed - percentage disappeared after high value"
+	ReasonNoProgress       = "No progress detected between checks (diff: %d%%)"
+	ReasonFullDuration     = "Full attack duration completed"
+	LogMonitorPickWait     = "[MONITOR] Check %d: reward pick on screen, waiting it out"
+	LogMonitorPickNoEnd    = "[MONITOR] Reward pick on screen: waiting %.0fs instead of ending the battle"
+	LogMonitorPickLookFail = "[MONITOR] Could not check for a reward pick: %v"
 )
 
 const (
