@@ -48,3 +48,12 @@ func TestReturnHomeIsNotSeenUnderThePickBanner(t *testing.T) {
 		t.Error("Return Home was reported while the reward pick is up")
 	}
 }
+
+// The wait loop reads these two apart: the reward pick ends the attack and
+// sends the bot to the next base, Return Home does not.
+func TestBattleEndingSplitsPickFromReturnHome(t *testing.T) {
+	img := loadPNG(t, "../../fixtures/pickreward.png")
+	if home, pick := ReturnHomeIn(img), PickRewardIn(img); home || !pick {
+		t.Errorf("reward screen read as home=%v pick=%v, want home=false pick=true", home, pick)
+	}
+}

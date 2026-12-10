@@ -31,16 +31,22 @@ func PickRewardIn(img image.Image) bool {
 	return labelReads(img, PickRewardBox, text.WordPick)
 }
 
-// BattleEndingVisible reports whether the game is showing something the bot
-// has to wait out before it reads the end screen: the Return Home button,
-// or an event's reward pick sitting over the battle. One screenshot answers
-// both.
-func BattleEndingVisible() (bool, error) {
+// BattleEnding reports what the game is showing over the battle: the Return
+// Home button that follows a finished attack, and the reward pick an event
+// hangs over one. One screenshot answers both.
+func BattleEnding() (home, pick bool, err error) {
 	img, err := Screenshot()
 	if err != nil {
-		return false, err
+		return false, false, err
 	}
-	return ReturnHomeIn(img) || PickRewardIn(img), nil
+	return ReturnHomeIn(img), PickRewardIn(img), nil
+}
+
+// BattleEndingVisible is BattleEnding for callers that only need to know
+// whether either is up.
+func BattleEndingVisible() (bool, error) {
+	home, pick, err := BattleEnding()
+	return home || pick, err
 }
 
 // labelReads OCRs a button or banner caption: light lettering on a colored

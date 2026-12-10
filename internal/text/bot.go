@@ -24,6 +24,7 @@ const (
 	LogBotAttackTime         = "[MAIN] Attack time: %.0fs, monitoring=%v, should_skip=%v"
 	LogBotSkipTrigger        = "[MAIN] Percentage monitor triggered skip - ending attack early"
 	LogBotAttackSaved        = "Attack #%d %s - status saved for UI"
+	LogBotPickSeen           = "Reward pick found after %.0fs: ending the battle and moving to the next base"
 	LogBotSettleLookFail     = "[BOT] Could not check the end screen: %v"
 	LogBotSettleWait         = "[BOT] Reward pick or Return Home is up; waiting %.0fs for it to settle"
 	LogBotReturnHomeSeen     = "Return Home found after %.0fs: the attack is over"

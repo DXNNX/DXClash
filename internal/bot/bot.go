@@ -156,9 +156,17 @@ func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
 		}
 		if time.Since(lastLook).Seconds() >= returnHomePoll {
 			lastLook = time.Now()
-			if home, err := game.ReturnHomeVisible(); err != nil {
+			switch home, pick, err := game.BattleEnding(); {
+			case err != nil:
 				log.Printf(text.LogBotReturnHomeLookFail, err)
-			} else if home {
+			case pick:
+				// An event's reward pick means this attack is over for the
+				// bot: it ends the battle itself and moves on to the next
+				// base rather than watching the timer run out.
+				log.Printf(text.LogBotPickSeen, elapsed)
+				endBattle(ctx)
+				return true, false
+			case home:
 				log.Printf(text.LogBotReturnHomeSeen, elapsed)
 				return mon.shouldSkip.Load(), false
 			}

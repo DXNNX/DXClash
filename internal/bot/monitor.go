@@ -41,8 +41,14 @@ func startMonitor(parent context.Context, duration float64) *monitor {
 
 func (m *monitor) endBattle(ctx context.Context) {
 	log.Print(text.LogMonitorSkipCallback)
+	endBattle(ctx)
+	m.shouldSkip.Store(true)
+}
+
+// endBattle taps End Battle and confirms it. The bot uses it both when the
+// loot is already in and when an event's reward pick cuts the attack short.
+func endBattle(ctx context.Context) {
 	adb.Default.Tap(endBattleTap.X, endBattleTap.Y)
 	runctl.Sleep(ctx, endBattlePause)
 	adb.Default.Tap(confirmEndTap.X, confirmEndTap.Y)
-	m.shouldSkip.Store(true)
 }
