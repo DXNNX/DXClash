@@ -4,9 +4,11 @@ package ui
 
 import (
 	"fmt"
+	"image/color"
 	"strconv"
 
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 
@@ -50,31 +52,56 @@ func (w *window) attackTab() fyne.CanvasObject {
 
 	hint := centeredHint(text.UIStorageHint)
 
-	return container.NewVScroll(container.NewVBox(
-		centered(bold(text.UILootHeading)), w.lootGrid(),
-		centered(bold(text.UIArmyHeading)),
-		container.NewHBox(bold(text.UITroopCount), w.troops, w.siege),
-		container.NewHBox(
-			bold(text.UITapsPerTroop),
-			sized(w.troopTaps, tapsWidth, fieldHeight),
+	// Padded inside the scroll: the scrollbar sits over the content, and
+	// without the inset it clips the third column of each grid.
+	return container.NewVScroll(container.NewPadded(container.NewVBox(
+		section(text.UILootHeading, w.lootGrid()),
+		section(text.UIArmyHeading,
+			row(text.UITroopCount, w.troops, w.siege),
+			row(text.UITapsPerTroop, sized(w.troopTaps, tapsWidth, fieldHeight)),
+			row(text.UIHeroCount, w.heroes),
 		),
-		container.NewHBox(bold(text.UIHeroCount), w.heroes),
-		container.NewHBox(
-			bold(text.UIAttackLength),
-			sized(w.attackMin, timeWidth, fieldHeight),
-			widget.NewLabel(text.UIAttackMinutes),
-			sized(w.attackSec, timeWidth, fieldHeight),
-			widget.NewLabel(text.UIAttackSeconds),
+		section(text.UIBattleHeading,
+			row(text.UIAttackLength,
+				sized(w.attackMin, timeWidth, fieldHeight),
+				widget.NewLabel(text.UIAttackMinutes),
+				sized(w.attackSec, timeWidth, fieldHeight),
+				widget.NewLabel(text.UIAttackSeconds),
+			),
+			w.attackHint,
 		),
-		w.attackHint,
-		centered(bold(text.UIStorageHeading)), w.storageGrid(), hint,
-		centered(bold(text.UIWallHeading)), w.wallEnabled,
-		container.NewHBox(
-			widget.NewLabel(text.UIWallCost),
-			sized(w.wallCost, wallCostWidth, fieldHeight),
+		section(text.UIStorageHeading, w.storageGrid(), hint),
+		section(text.UIWallHeading,
+			w.wallEnabled,
+			row(text.UIWallCost, sized(w.wallCost, wallCostWidth, fieldHeight)),
 		),
 		bottomPad(),
-	))
+	)))
+}
+
+// section opens a group of settings: space above the heading, then its rows
+// tight beneath it, so the tab reads as four decisions rather than one long
+// column of fields.
+func section(title string, rows ...fyne.CanvasObject) fyne.CanvasObject {
+	parts := append([]fyne.CanvasObject{
+		spacer(sectionGap), centered(bold(title)),
+	}, rows...)
+	return container.NewVBox(parts...)
+}
+
+// row aligns a labelled control on the shared label column, so every field
+// in the tab starts at the same edge.
+func row(label string, fields ...fyne.CanvasObject) fyne.CanvasObject {
+	parts := append([]fyne.CanvasObject{
+		sized(bold(label), labelColWidth, fieldHeight),
+	}, fields...)
+	return container.NewHBox(parts...)
+}
+
+func spacer(h float32) fyne.CanvasObject {
+	r := canvas.NewRectangle(color.Transparent)
+	r.SetMinSize(fyne.NewSize(0, h))
+	return r
 }
 
 func centeredHint(s string) *widget.Label {

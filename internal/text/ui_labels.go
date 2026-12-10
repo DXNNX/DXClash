@@ -32,6 +32,7 @@ const (
 const (
 	UILootHeading    = "Loot Minimum Values Per Attack"
 	UIStorageHeading = "Storage Maximum Values"
+	UIBattleHeading  = "Battle"
 	UIWallHeading    = "Wall Upgrade Settings"
 
 	UIMinGold   = "Min Gold:"

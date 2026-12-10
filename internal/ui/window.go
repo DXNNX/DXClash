@@ -30,6 +30,9 @@ const (
 	wallCostWidth = 140
 	tapsWidth     = 70
 	timeWidth     = 56
+	labelColWidth = 140
+
+	sectionGap = 10
 
 	bottomPadHeight = 24
 	fieldHeight     = 36
