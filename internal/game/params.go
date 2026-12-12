@@ -29,6 +29,14 @@ const (
 	buttonGreenMaxG = 235
 	buttonGreenMaxB = 110
 
+	// A scouting screen is told apart from a village by the loot on offer.
+	// A village with a panel open - Buildings & Heroes, the shop - puts
+	// small numbers where the loot panel sits, and a handful of gold is
+	// not a base: real loot runs to thousands.
+	minScoutGold   = 1000
+	minScoutElixir = 1000
+	minScoutDark   = 100
+
 	// The reward banner is a saturated red; the gate keeps the reader off
 	// every screen that has no banner on it.
 	pickRewardMinRed = 0.25
