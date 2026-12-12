@@ -28,12 +28,28 @@ const (
 	exitError = 1
 )
 
+// everyWriter writes a log line to each destination and never reports a
+// failure. A windowed build has no usable console, so writing to stdout
+// fails there - and io.MultiWriter stops at the first failure, which would
+// cost the log file every line the app writes.
+type everyWriter []io.Writer
+
+func (w everyWriter) Write(p []byte) (int, error) {
+	for _, dst := range w {
+		if dst != nil {
+			_, _ = dst.Write(p)
+		}
+	}
+	return len(p), nil
+}
+
 func setupLog() {
 	f, err := os.OpenFile(paths.BotLogFile(), os.O_APPEND|os.O_CREATE|os.O_WRONLY, paths.FileMode)
 	if err != nil {
 		return
 	}
-	log.SetOutput(io.MultiWriter(os.Stdout, f))
+	// The file comes first: it is the log the Main tab shows.
+	log.SetOutput(everyWriter{f, os.Stdout})
 	log.SetFlags(log.LstdFlags | log.Lmicroseconds)
 }
 
