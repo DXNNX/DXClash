@@ -23,6 +23,29 @@ const (
 	battleSettlePause = 15.0
 	returnHomePoll    = 10.0
 
+	// The reward an event hands over after the pick lands on its own screen
+	// with a Continue button; nothing underneath it moves until that button
+	// is tapped, so the bot taps it until the screen is gone.
+	claimPoll  = 2.0
+	claimTries = 6
+
+	// A base that reads empty is checked against the screen the game is
+	// actually showing, and an end-of-battle screen is confirmed on a
+	// second look before the search gives up. maxEmptyBases caps a search
+	// that reads nothing on any screen the bot can name.
+	strayConfirmPause = 2.0
+	maxEmptyBases     = 8
+
+	// The bot can be started on any screen. syncTries bounds the screens it
+	// will clear before it gives up and runs the village steps anyway; each
+	// pass dismisses one screen, so the cycle is a handful at most.
+	syncTries = 8
+	syncPoll  = 2.0
+
+	// A tap on the middle of the village closes a panel left open, and the
+	// panel slides away before the attack button is tapped.
+	afterPanelTap = 2.0
+
 	afterZoomPause = 1.0
 
 	// Star Bonus: every step waits at least starBonusAction, since the

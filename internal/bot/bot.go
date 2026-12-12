@@ -103,19 +103,47 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 		return true, nil
 	}
 	log.Print(text.LogBotLoopStart)
+	status.SetPhase(text.PhaseStarting)
 	start := time.Now()
-	claimStarBonus(ctx)
 
-	// Zoom out on the village, before the search starts: the camera the
-	// search leaves behind is the one the scouting screens inherit.
-	zoomOut(ctx)
-	openAttackScreen(ctx)
+	// The loop joins the cycle wherever the screen says it is, so the bot
+	// can be started mid-battle, on a reward screen or on a scouting
+	// screen just as well as on the village.
+	var gold, elixir, darkElixir int
+	switch where := syncEntry(ctx); where {
+	case entryBattle:
+		log.Print(text.LogBotJoinBattle)
+		status.SetPhase(text.PhaseBattleWait)
+		*attacks++
+	default:
+		if where == entryVillage {
+			claimStarBonus(ctx)
+			clearVillagePanel(ctx)
 
-	gold, elixir, darkElixir := findBase(ctx, cfg, *attacks)
+			// Zoom out on the village, before the search starts: the
+			// camera the search leaves behind is the one the scouting
+			// screens inherit.
+			zoomOut(ctx)
+			openAttackScreen(ctx)
+		} else {
+			log.Print(text.LogBotJoinScouting)
+		}
 
-	log.Print(text.LogBotHeroEvent)
-	runAttack(ctx, cfg)
-	*attacks++
+		var onBase bool
+		gold, elixir, darkElixir, onBase = findBase(ctx, cfg, *attacks)
+		if !onBase {
+			// The search was not looking at scouting screens at all. Clear
+			// whatever is up and start the loop over rather than sending an
+			// army into a screen that is not a base.
+			recoverToVillage(ctx)
+			return false, nil
+		}
+
+		log.Print(text.LogBotHeroEvent)
+		status.SetPhase(text.PhaseAttacking)
+		runAttack(ctx, cfg)
+		*attacks++
+	}
 
 	skipped, closed := waitForAttack(ctx, cfg)
 	if closed {
@@ -134,6 +162,17 @@ func iteration(ctx context.Context, cfg Config, attacks *int, session *game.Loot
 	return checkStorages(ctx, cfg, *attacks)
 }
 
+// clearVillagePanel closes whatever the village has open - Buildings &
+// Heroes, the shop, a building's menu - with a tap on the middle of the
+// screen, which lands outside those panels. The attack button underneath
+// them is what the next step needs.
+func clearVillagePanel(ctx context.Context) {
+	status.SetPhase(text.PhaseVillage)
+	log.Print(text.LogBotClearPanel)
+	adb.Default.Tap(centerTap.X, centerTap.Y)
+	runctl.Sleep(ctx, afterPanelTap)
+}
+
 func openAttackScreen(ctx context.Context) {
 	runctl.Sleep(ctx, loopStartPause)
 	for _, p := range attackMenuTaps {
@@ -147,6 +186,7 @@ func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
 	defer mon.stop()
 
 	log.Print(text.LogBotAttackWait)
+	status.SetPhase(text.PhaseBattleWait)
 	start := time.Now()
 	lastLook := time.Now()
 	for {
@@ -156,9 +196,17 @@ func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
 		}
 		if time.Since(lastLook).Seconds() >= returnHomePoll {
 			lastLook = time.Now()
-			switch home, pick, err := game.BattleEnding(); {
+			switch home, pick, claim, err := game.BattleEnding(); {
 			case err != nil:
 				log.Printf(text.LogBotReturnHomeLookFail, err)
+			case claim:
+				status.SetPhase(text.PhaseRewardTap)
+				// The reward the pick handed over sits on its own screen
+				// with a Continue button, and nothing underneath it moves
+				// until that button is tapped.
+				log.Printf(text.LogBotClaimSeen, elapsed)
+				click(ctx, continueTap)
+				lastLook = time.Now()
 			case pick:
 				// An event's reward pick sits over the battle and covers
 				// Return Home. The bot waits it out rather than tapping
@@ -189,21 +237,65 @@ func waitForAttack(ctx context.Context, cfg Config) (skipped, closed bool) {
 // settleBattleEnd waits out whatever the game is showing over the finished
 // battle. The reward pick an event puts up covers the loot the bot is about
 // to read, and the Return Home button it is about to tap, so the extra
-// wait buys the screen time to resolve rather than tapping blind.
+// wait buys the screen time to resolve rather than tapping blind. The
+// reward hand-off screen that follows the pick never resolves on its own:
+// its Continue button is tapped until it is gone.
 func settleBattleEnd(ctx context.Context) {
-	showing, err := game.BattleEndingVisible()
+	home, pick, claim, err := game.BattleEnding()
 	if err != nil {
 		log.Printf(text.LogBotSettleLookFail, err)
 		return
 	}
-	if !showing {
+	if claim {
+		clearRewardClaim(ctx)
+		return
+	}
+	if !home && !pick {
 		return
 	}
 	log.Printf(text.LogBotSettleWait, battleSettlePause)
 	runctl.Sleep(ctx, battleSettlePause)
+	clearRewardClaim(ctx)
+}
+
+// clearRewardClaim taps the Continue button on the reward hand-off screen
+// until the screen is gone. The reveal animation swallows a tap that lands
+// early, so a tap that changes nothing is simply tried again.
+func clearRewardClaim(ctx context.Context) {
+	status.SetPhase(text.PhaseRewardTap)
+	for i := 1; i <= claimTries; i++ {
+		seen, err := game.ContinueVisible()
+		switch {
+		case err != nil:
+			log.Printf(text.LogBotClaimLookFail, err)
+		case !seen:
+			return
+		default:
+			log.Printf(text.LogBotClaimContinue, i, claimTries)
+			click(ctx, continueTap)
+		}
+		runctl.Sleep(ctx, claimPoll)
+	}
+	log.Printf(text.LogBotClaimStuck, claimTries)
+}
+
+// recoverToVillage gets the bot off whatever end-of-battle screen it
+// found itself on and back to the village, so the next loop starts from a
+// screen it understands.
+func recoverToVillage(ctx context.Context) {
+	status.SetPhase(text.PhaseRecovering)
+	screen, err := game.CurrentScreen()
+	if err != nil {
+		log.Printf(text.LogBotRecoverLookFail, err)
+	} else {
+		log.Printf(text.LogBotRecover, screen)
+	}
+	settleBattleEnd(ctx)
+	returnHome(ctx)
 }
 
 func collectGained() game.Loot {
+	status.SetPhase(text.PhaseReadingLoot)
 	got, err := game.ReadGained()
 	if err != nil {
 		log.Printf(text.LogBotGainedFail, err)
@@ -225,6 +317,7 @@ func attackOutcome(skipped bool) string {
 }
 
 func returnHome(ctx context.Context) {
+	status.SetPhase(text.PhaseReturning)
 	log.Print(text.LogBotReturnHome)
 	runctl.Sleep(ctx, beforeHomePause)
 	for i, t := range homeTaps {

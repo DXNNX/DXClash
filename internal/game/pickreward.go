@@ -32,21 +32,23 @@ func PickRewardIn(img image.Image) bool {
 }
 
 // BattleEnding reports what the game is showing over the battle: the Return
-// Home button that follows a finished attack, and the reward pick an event
-// hangs over one. One screenshot answers both.
-func BattleEnding() (home, pick bool, err error) {
+// Home button that follows a finished attack, the reward pick an event hangs
+// over one, and the reward hand-off screen that follows the pick, whose
+// Continue button has to be tapped before Return Home is reachable. One
+// screenshot answers all three.
+func BattleEnding() (home, pick, claim bool, err error) {
 	img, err := Screenshot()
 	if err != nil {
-		return false, false, err
+		return false, false, false, err
 	}
-	return ReturnHomeIn(img), PickRewardIn(img), nil
+	return ReturnHomeIn(img), PickRewardIn(img), ContinueIn(img), nil
 }
 
 // BattleEndingVisible is BattleEnding for callers that only need to know
-// whether either is up.
+// whether any of them is up.
 func BattleEndingVisible() (bool, error) {
-	home, pick, err := BattleEnding()
-	return home || pick, err
+	home, pick, claim, err := BattleEnding()
+	return home || pick || claim, err
 }
 
 // labelReads OCRs a button or banner caption: light lettering on a colored
