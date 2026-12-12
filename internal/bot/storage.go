@@ -14,6 +14,7 @@ import (
 )
 
 func checkStorages(ctx context.Context, cfg Config, attacks int) (stop bool, err error) {
+	status.SetPhase(text.PhaseStorages)
 	gold, elixir, darkElixir, err := game.CurrentStorages(false)
 	if err != nil {
 		return false, err
@@ -65,6 +66,7 @@ func spendPlan(cfg Config, gold, elixir int) wall.Spend {
 }
 
 func spendOnWalls(ctx context.Context, attacks int, pay wall.Spend) (handled, keepGoing bool) {
+	status.SetPhase(text.PhaseWalls)
 	s := settings.Load()
 	if !s.WallUpgradesEnabled {
 		log.Print(text.LogWallDisabled)

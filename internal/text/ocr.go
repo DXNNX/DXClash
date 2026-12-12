@@ -29,6 +29,17 @@ const (
 	WordContinue        = "CONTIN"
 )
 
+// Screen names, for the log line that says where the bot thinks it is.
+const (
+	ScreenUnknown     = "an ordinary screen"
+	ScreenPickReward  = "the reward pick"
+	ScreenRewardClaim = "the reward hand-off screen"
+	ScreenStarBonus   = "the Star Bonus screen"
+	ScreenBattleEnd   = "the end of a battle"
+	ScreenBattle      = "a battle in progress"
+	ScreenScouting    = "a scouting screen"
+)
+
 const (
 	ErrTesseractNotFound = "tesseract.exe not found (put it in %s or install Tesseract-OCR)"
 	ErrTesseractRun      = "tesseract: %w"

@@ -10,6 +10,7 @@ import (
 	"dxclash/internal/adb"
 	"dxclash/internal/game"
 	"dxclash/internal/runctl"
+	"dxclash/internal/status"
 	"dxclash/internal/text"
 )
 
@@ -31,6 +32,7 @@ func claimStarBonus(ctx context.Context) {
 	}
 
 	log.Print(text.LogStarBonusFound)
+	status.SetPhase(text.PhaseStarBonus)
 	start := time.Now()
 
 	click(ctx, claimTap)
