@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <div class="hero">
-    <span class="pill">v1.0.0 &middot; free &middot; source published</span>
+    <span class="pill">v1.3.1 &middot; free &middot; source published</span>
     <h1>Clash of Clans bot for MuMu Player and BlueStacks
       <span class="sub">Finds bases that meet your loot minimums, runs your attack, and stops when your storages are full.</span>
     </h1>
@@ -196,7 +196,7 @@
       <a class="btn btn-main" href="https://github.com/DXNNX/DXClash/releases/latest">Download for Windows</a>
       <a class="btn btn-ghost" href="https://github.com/DXNNX/DXClash">Read the source</a>
     </div>
-    <p class="meta">26&nbsp;MB &middot; Windows 10/11 64-bit &middot; bundles <code>adb</code> and Tesseract &middot; no installer</p>
+    <p class="meta">27&nbsp;MB &middot; Windows 10/11 64-bit &middot; bundles <code>adb</code> and Tesseract &middot; no installer</p>
   </div>
 
 </div>
@@ -225,6 +225,26 @@
       <div class="card">
         <h3>Spends on walls</h3>
         <p>Optional: once the storages are full, it buys wall upgrades at the price you set instead of sitting idle.</p>
+      </div>
+      <div class="card">
+        <h3>Reads the screen before it acts</h3>
+        <p>Every loop names what is on screen first &mdash; a scouting screen, a battle, a reward screen, the end of an attack &mdash; so a step never lands on the wrong one. Start it mid-battle or on a reward screen and it picks up from there.</p>
+      </div>
+      <div class="card">
+        <h3>Handles event reward screens</h3>
+        <p>A &ldquo;Pick a Reward!&rdquo; banner freezes the damage reading, and the item it hands over lands on a screen of its own. The bot waits out the pick, taps through the hand-off, then reads the end screen.</p>
+      </div>
+      <div class="card">
+        <h3>Claims the Star Bonus</h3>
+        <p>Back on the village it spots the Star Bonus, taps Claim, uncovers the reward and waits for Continue to appear before tapping it.</p>
+      </div>
+      <div class="card">
+        <h3>Says what it is doing</h3>
+        <p>A line under the counters names the current step &mdash; searching a base, attacking, claiming a reward, returning home &mdash; and the button beside it opens the whole log, following it live.</p>
+      </div>
+      <div class="card">
+        <h3>Battle length is yours to set</h3>
+        <p>Minutes and seconds on the Attack tab, capped at 3:30, in place of a timer fixed in the build.</p>
       </div>
       <div class="card">
         <h3>Tells you when it updates</h3>
@@ -296,7 +316,7 @@
       <li><strong>Enable ADB debugging.</strong> In BlueStacks it is Settings → Advanced, and it needs a restart afterwards.</li>
       <li><strong>Start the emulator and Clash of Clans</strong>, then open DXClash and pick your emulator. The status badge turns green.</li>
       <li><strong>Match the settings to your army</strong> — troop types, siege machine and hero count — and set your loot minimums.</li>
-      <li><strong>Zoom fully into your village</strong> and press Start Bot.</li>
+      <li><strong>Press Start Bot.</strong> It reads the screen first, so the village, a scouting screen, a battle already running or a reward screen are all fine places to start.</li>
     </ol>
     <p class="section-lede">
       The full version, with the emulator ports and what each setting does, is in the

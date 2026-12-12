@@ -114,11 +114,15 @@ Leave it off and it simply stops when the storages fill.
 
 <img src="assets/screenshots/wall-upgrades.png" width="520" alt="The lower half of the Attack Settings tab, showing the wall upgrade options">
 
-### 9. Zoom in and start
+### 9. Start
 
-Leave the home village fully zoomed in. Wall upgrades work from
-screenshots of the village and the builder menu, so the camera has to be
-where the bot expects it. Then click **Start Bot**.
+Click **Start Bot**. Every loop reads the screen before it acts, so the
+village, a scouting screen, a battle already running, a reward screen or
+the end of an attack are all fine places to start from: the bot clears
+what is up and joins the cycle where it stands.
+
+Wall upgrades work from screenshots of the village and the builder menu,
+so leave the home village fully zoomed in when that option is on.
 
 Settings are saved to `%APPDATA%\DXClash\dxclash_settings.json`.
 
@@ -206,10 +210,10 @@ siege machine or a spell has to go.
 | Path | What it does |
 |---|---|
 | `main.go` | Opens the window, or runs headless with `--bot` |
-| `internal/ui` | Fyne window: the Main and Attack Settings tabs |
-| `internal/bot` | Attack loop, base search, percentage monitor, end-of-attack detection |
+| `internal/ui` | Fyne window: the Main, Attack Settings and Info tabs, the status line and the log window |
+| `internal/bot` | Attack loop, base search, percentage monitor, end-of-attack detection, the screen check each loop starts with |
 | `internal/attack` | The army model: troops, siege, heroes and spells by bar slot, compiled into taps |
-| `internal/game` | Reads enemy loot, your storages, the destruction percentage and the Return Home button |
+| `internal/game` | Reads enemy loot, your storages, the destruction percentage, the Return Home button, and names the screen the bot is on |
 | `internal/wall` | Wall upgrades from the builder menu |
 | `internal/adb` | adb discovery, device selection, taps, swipes, screenshots |
 | `internal/ocr`, `internal/vision` | Digit templates and Tesseract; image processing in pure Go |
