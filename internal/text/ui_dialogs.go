@@ -8,6 +8,8 @@ const (
 	DlgTitleCooldown      = "Reconnect Cooldown"
 	DlgTitleRestore       = "Restore Defaults"
 	DlgTitleBotStopped    = "Bot Stopped"
+	DlgTitleBotLog        = "Bot Log"
+	DlgClose              = "Close"
 )
 
 const (

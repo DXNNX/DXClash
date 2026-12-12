@@ -68,6 +68,8 @@ type window struct {
 	sessionGold, sessionElixir, sessionDark *widget.Label
 	basesLabel                              *widget.Label
 	statusLabel                             *widget.Label
+	phaseLabel                              *widget.Label
+	logBtn                                  *widget.Button
 	attacksLabel                            *widget.Label
 	wallLabel                               *widget.Label
 

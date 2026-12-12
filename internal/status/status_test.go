@@ -42,3 +42,39 @@ func TestSessionLootResetsToZero(t *testing.T) {
 		t.Errorf("session loot = %v, want every total back at zero", d)
 	}
 }
+
+// The UI shows the phase and the loot from the same file, so neither write
+// may cost the other: a phase change keeps the last numbers, and a loot
+// write keeps the phase.
+func TestPhaseAndLootSurviveEachOther(t *testing.T) {
+	t.Cleanup(clearPhase)
+
+	clearPhase()
+	withPhase(Data{text.KeyGold: 42})
+
+	phase.mu.Lock()
+	phase.name = text.PhaseSearching
+	phase.mu.Unlock()
+
+	loot := withPhase(Data{text.KeyGold: 7})
+	if got := loot.String(text.KeyPhase); got != text.PhaseSearching {
+		t.Errorf("phase on a loot write = %q, want %q", got, text.PhaseSearching)
+	}
+
+	phase.mu.Lock()
+	kept := phase.last.Int(text.KeyGold)
+	phase.mu.Unlock()
+	if kept != 7 {
+		t.Errorf("remembered gold = %d, want 7", kept)
+	}
+}
+
+func TestClearForgetsThePhase(t *testing.T) {
+	phase.mu.Lock()
+	phase.name = text.PhaseAttacking
+	phase.mu.Unlock()
+	clearPhase()
+	if got := Phase(); got != "" {
+		t.Errorf("phase after a clear = %q, want empty", got)
+	}
+}

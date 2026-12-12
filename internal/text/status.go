@@ -25,7 +25,27 @@ const (
 	KeySessionGold       = "session_gold"
 	KeySessionElixir     = "session_elixir"
 	KeySessionDark       = "session_dark_elixir"
+	KeyPhase             = "phase"
 )
+
+// Phases are the short line the Main tab shows while the bot runs: what it
+// is doing right now, in the user's words rather than the log's.
+const (
+	PhaseStarting    = "Starting"
+	PhaseVillage     = "Opening attack screen"
+	PhaseSearching   = "Searching base"
+	PhaseAttacking   = "Attacking"
+	PhaseBattleWait  = "Battle in progress"
+	PhaseRewardTap   = "Claim reward tap"
+	PhaseStarBonus   = "Claim star bonus"
+	PhaseReturning   = "Returning home"
+	PhaseReadingLoot = "Reading battle loot"
+	PhaseStorages    = "Checking storages"
+	PhaseWalls       = "Upgrading walls"
+	PhaseRecovering  = "Recovering"
+)
+
+const LogStatusPhase = "[STATUS] %s"
 
 const BaseIDFormat = "%.6f"
 

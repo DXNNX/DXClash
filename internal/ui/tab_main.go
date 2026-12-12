@@ -6,6 +6,7 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 
 	"dxclash/internal/text"
@@ -60,6 +61,7 @@ func (w *window) currentBaseBlock() fyne.CanvasObject {
 		w.buildBaseRow(),
 		w.statusLabel,
 		w.basesLabel,
+		w.phaseRow(),
 	)
 }
 
@@ -77,6 +79,18 @@ func (w *window) sessionBlock() fyne.CanvasObject {
 		)),
 		w.buildSessionRow(),
 	)
+}
+
+// phaseRow is the one-line "what the bot is doing right now" readout, with
+// the button that opens the whole log beside it.
+func (w *window) phaseRow() fyne.CanvasObject {
+	w.phaseLabel = widget.NewLabelWithStyle(
+		text.UIPhaseIdle, fyne.TextAlignCenter, fyne.TextStyle{Italic: true})
+
+	w.logBtn = widget.NewButtonWithIcon("", theme.InfoIcon(), w.showLog)
+	w.logBtn.Importance = widget.LowImportance
+
+	return container.NewCenter(container.NewHBox(w.phaseLabel, w.logBtn))
 }
 
 func heading(s string) fyne.CanvasObject {

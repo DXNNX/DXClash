@@ -29,6 +29,16 @@ const (
 	UIBotStoppedErr  = "Bot stopped: %s\nFix that, then press Start Bot."
 )
 
+// The phase line and the log window behind the "i" beside it.
+const (
+	UIPhaseIdle    = "Idle"
+	UIPhaseTooltip = "Open the full log"
+	UILogFollow    = "Follow"
+	UILogCopy      = "Copy"
+	UILogEmpty     = "Nothing in the log yet."
+	UILogReadFail  = "Could not read the log: %v"
+)
+
 const (
 	UILootHeading    = "Loot Minimums"
 	UIStorageHeading = "Storage Limits"

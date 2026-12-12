@@ -37,7 +37,62 @@ func addSessionLoot(data Data) Data {
 	return data
 }
 
+// phase is the short line the UI shows for what the bot is doing. It rides
+// along on every status write, so a phase change never costs the UI the
+// loot numbers it is already showing, and a loot write never drops the
+// phase.
+var phase struct {
+	mu   sync.Mutex
+	name string
+	last Data
+}
+
+// SetPhase records what the bot is doing and republishes the last status
+// with it, so the line changes as soon as the step does rather than at the
+// next attack.
+func SetPhase(name string) {
+	phase.mu.Lock()
+	if phase.name == name {
+		phase.mu.Unlock()
+		return
+	}
+	phase.name = name
+	log.Printf(text.LogStatusPhase, name)
+	data := Data{}
+	for k, v := range phase.last {
+		data[k] = v
+	}
+	phase.mu.Unlock()
+
+	if err := Write(addSessionLoot(data)); err != nil {
+		log.Printf(text.LogStatusSaveFail, err)
+	}
+}
+
+// Phase is what the bot last said it was doing.
+func Phase() string {
+	phase.mu.Lock()
+	defer phase.mu.Unlock()
+	return phase.name
+}
+
+func withPhase(data Data) Data {
+	phase.mu.Lock()
+	defer phase.mu.Unlock()
+	if phase.name != "" {
+		data[text.KeyPhase] = phase.name
+	}
+	phase.last = Data{}
+	for k, v := range data {
+		if k != text.KeyPhase {
+			phase.last[k] = v
+		}
+	}
+	return data
+}
+
 func Write(data Data) error {
+	data = withPhase(data)
 	file := paths.StatusFile()
 	tmp := file + text.SuffixTemp
 	b, err := json.Marshal(data)
@@ -87,7 +142,14 @@ func Read() (Data, error) {
 	return data, nil
 }
 
+func clearPhase() {
+	phase.mu.Lock()
+	defer phase.mu.Unlock()
+	phase.name, phase.last = "", nil
+}
+
 func Clear() {
+	clearPhase()
 	for _, p := range []string{paths.StatusFile(), paths.StatusFile() + text.SuffixTemp} {
 		if err := os.Remove(p); err != nil && !os.IsNotExist(err) {
 			log.Printf(text.LogStatusRemoveFail, p, err)

@@ -37,6 +37,7 @@ func (w *window) pollOnce() {
 	if data == nil {
 		return
 	}
+	w.showPhase(data.String(text.KeyPhase))
 	if w.showLifecycle(data) {
 		return
 	}
@@ -94,6 +95,16 @@ func (w *window) showBase(data status.Data) {
 	if w.wallEnabled.Checked {
 		w.wallLabel.SetText(fmtWallUpgrades(status.WallCounter()))
 	}
+}
+
+// showPhase writes the short line that says what the bot is doing right
+// now. An empty phase means the bot has not said yet, so the line keeps
+// what it had rather than blinking.
+func (w *window) showPhase(phase string) {
+	if phase == "" {
+		return
+	}
+	w.phaseLabel.SetText(phase)
 }
 
 // setStatus writes the live status line and brings it back if the first-run

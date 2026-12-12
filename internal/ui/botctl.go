@@ -93,6 +93,7 @@ func (w *window) stopBot() {
 }
 
 func (w *window) resetCounters() {
+	w.phaseLabel.SetText(text.UIPhaseIdle)
 	w.baseCounter, w.lastBaseID = 0, ""
 	w.basesLabel.SetText(fmtBases(0))
 	w.attacksLabel.SetText(fmtAttacks(0))
